@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="stats.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html"class="active">Stats</a></li>
+            <li><a href="endofyear.html" >End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="stats-page">
+      <section class="stats-hero">
+        <h1>Stats</h1>
+        <p>Explore your music data, rankings, listening activity and collection records.</p>
+      </section>
+
+      <section class="stats-hub-section" aria-label="Stats pages">
+        <div class="stats-hub-grid">
+          <a href="now-listening.html" class="stats-hub-card">
+            <div class="stats-card-image-frame">
+              <img src="now-playing.jpg" alt="Now Listening" class="stats-card-image" />
+            </div>
+            <div class="stats-card-content">
+              <p class="stats-card-kicker">Listening Log</p>
+              <h2>Now Listening</h2>
+              <p>Explore the albums you have logged as now listening.</p>
+            </div>
+          </a>
+
+          <a href="top-stats.html" class="stats-hub-card">
+            <div class="stats-card-image-frame">
+              <img src="top-stats.jpg" alt="Top Stats" class="stats-card-image" />
+            </div>
+            <div class="stats-card-content">
+              <p class="stats-card-kicker">Collection Records</p>
+              <h2>Top Stats</h2>
+              <p>See your overall collection highlights.</p>
+            </div>
+          </a>
+
+          <a href="time-based.html" class="stats-hub-card">
+            <div class="stats-card-image-frame">
+              <img src="time-based.jpg" alt="Time-based Stats" class="stats-card-image" />
+            </div>
+            <div class="stats-card-content">
+              <p class="stats-card-kicker">Years & Decades</p>
+              <h2>Time-based Stats</h2>
+              <p>Explore your stats by year and decade.</p>
+            </div>
+          </a>
+
+          <a href="artist-stats.html" class="stats-hub-card">
+            <div class="stats-card-image-frame">
+              <img src="artist-based.jpg" alt="Artist-based Stats" class="stats-card-image" />
+            </div>
+            <div class="stats-card-content">
+              <p class="stats-card-kicker">Artist Patterns</p>
+              <h2>Artist-based Stats</h2>
+              <p>View artist counts, rankings and patterns.</p>
+            </div>
+          </a>
+
+          <a href="end-of-year-stats.html" class="stats-hub-card">
+            <div class="stats-card-image-frame">
+              <img src="cd-photo.jpg" alt="End of Year CD Stats" class="stats-card-image" />
+            </div>
+            <div class="stats-card-content">
+              <p class="stats-card-kicker">Yearly Picks</p>
+              <h2>End of Year CD Stats</h2>
+              <p>Track your End of Year CD stats.</p>
+            </div>
+          </a>
+
+          <a href="game-stats.html" class="stats-hub-card">
+            <div class="stats-card-image-frame">
+              <img src="game-stats.jpg" alt="Game Stats" class="stats-card-image" />
+            </div>
+            <div class="stats-card-content">
+              <p class="stats-card-kicker">Music Games</p>
+              <h2>Game Stats</h2>
+              <p>View live stats from your music games.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="stats.js"></script>
+</body>
+</html>

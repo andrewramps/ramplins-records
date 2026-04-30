@@ -1,0 +1,277 @@
+.randomiser-page {
+  padding-bottom: 3.5rem;
+}
+
+.randomiser-page .page-hero {
+  width: 100%;
+  margin: 0 0 2rem;
+  background:
+    linear-gradient(135deg, rgba(8, 64, 68, 0.96), rgba(17, 93, 98, 0.9)),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 38%);
+  border-bottom: 1px solid rgba(217, 209, 197, 0.55);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
+}
+
+.randomiser-page .page-hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 1rem;
+}
+
+.randomiser-page .eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 234, 0.78);
+}
+
+.randomiser-page .page-hero h1 {
+  margin: 0 0 0.7rem;
+  max-width: 760px;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: #ffffff;
+}
+
+.randomiser-page .page-intro {
+  margin: 0;
+  max-width: 720px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(246, 241, 234, 0.88);
+}
+
+.randomiser-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+#randomAlbumsGrid.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.randomiser-section .album-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  background: #ffffff;
+  border: 1px solid #d9d1c5;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.randomiser-section .album-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.09);
+}
+
+.randomiser-section .album-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem 1.2rem 1.25rem;
+}
+
+.randomiser-section .album-title {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: #2d2622;
+}
+
+.randomiser-section .album-artist {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #6a625b;
+}
+
+.randomiser-section .album-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.randomiser-section .album-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #ddd4c7;
+  border-radius: 999px;
+  background: #f7f3ed;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5f5751;
+}
+
+.randomiser-section .album-rating-text,
+.randomiser-section .album-umbrella,
+.randomiser-section .album-nationality,
+.randomiser-section .album-info {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #3b342f;
+}
+
+.randomiser-section .album-rating-text strong,
+.randomiser-section .album-umbrella strong,
+.randomiser-section .album-nationality strong {
+  color: #2d2622;
+}
+
+.randomiser-section .album-info {
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #ece3d7;
+  color: #5e5650;
+}
+
+.reroll-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.reroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  min-height: 3rem;
+  padding: 0.9rem 1.4rem;
+  border: 1px solid #0d4c52;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0d4c52, #16656b);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(13, 76, 82, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.reroll-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(13, 76, 82, 0.28);
+  filter: brightness(1.03);
+}
+
+.reroll-btn:active {
+  transform: translateY(0);
+}
+
+.reroll-btn:focus-visible {
+  outline: 2px solid #0d4c52;
+  outline-offset: 3px;
+}
+
+.randomiser-section .empty-state {
+  width: 100%;
+  padding: 2rem 1.25rem;
+  border: 1px solid #d9d1c5;
+  border-radius: 22px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+}
+
+.randomiser-section .empty-state h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.3rem;
+  color: #2d2622;
+}
+
+.randomiser-section .empty-state p {
+  margin: 0;
+  color: #6d655e;
+}
+
+@media (max-width: 1024px) {
+  #randomAlbumsGrid.albums-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #randomAlbumsGrid.albums-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .randomiser-section .album-content {
+    padding: 1.15rem 1rem 1.05rem;
+  }
+
+  .randomiser-section .album-title {
+    font-size: 1.28rem;
+  }
+
+  .reroll-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+.nl-weekday-list {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.nl-weekday-bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 44px;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nl-weekday-bar-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-text);
+}
+
+.nl-weekday-bar-track {
+  height: 16px;
+  background: #efe7db;
+  border: 1px solid var(--nl-border-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.nl-weekday-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d2b08a 0%, #b38a63 100%);
+  transition: width 0.35s ease;
+}
+
+.nl-weekday-bar-value {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--nl-text);
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .nl-weekday-bar-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .nl-weekday-bar-value {
+    text-align: left;
+  }
+}

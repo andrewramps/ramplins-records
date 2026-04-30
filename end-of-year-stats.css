@@ -1,0 +1,466 @@
+.eoy-stats-page {
+  width: min(100% - 40px, 1280px);
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+/* HERO */
+
+.stats-hero {
+  padding: 2rem;
+  border-radius: 26px;
+  background: #f8f1e8;
+  border: 1px solid #e7d6c5;
+  color: #201711;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 18px 45px rgba(52, 38, 25, 0.12);
+}
+
+.stats-hero .eyebrow {
+  margin: 0 0 0.45rem;
+  color: #a2682a;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stats-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  line-height: 1;
+  color: #15100c;
+}
+
+.stats-hero p {
+  max-width: 780px;
+  margin: 0;
+  color: #5f5045;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* OVERVIEW CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.stat-tile,
+.stats-card,
+.fact-card {
+  background: #fffdfa;
+  border: 1px solid #eadfd4;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(47, 36, 26, 0.08);
+}
+
+.stat-tile {
+  padding: 1.2rem;
+  min-height: 120px;
+}
+
+.stat-tile span,
+.mini-stat span,
+.fact-card span {
+  display: block;
+  color: #a2682a;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stat-tile span {
+  margin-bottom: 0.55rem;
+  font-size: 0.72rem;
+}
+
+.stat-tile strong {
+  display: block;
+  color: #1c1510;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.stat-tile small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #77685d;
+  line-height: 1.4;
+}
+
+/* SECTIONS */
+
+.stats-section {
+  margin-top: 2.5rem;
+}
+
+.section-heading {
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #1c1510;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.section-heading p {
+  max-width: 780px;
+  margin: 0.4rem 0 0;
+  color: #6f6258;
+  line-height: 1.55;
+}
+
+/* TABLE CARDS */
+
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stats-card {
+  padding: 1.1rem;
+  position: relative;
+}
+
+.stats-card.wide {
+  grid-column: 1 / -1;
+}
+
+.stats-card h3 {
+  margin: 0 0 1rem;
+  color: #1c1510;
+  font-size: 1.05rem;
+}
+
+.stats-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.85rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid #eee2d7;
+  vertical-align: top;
+}
+
+th {
+  color: #a2682a;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  background: #fbf5ee;
+}
+
+td {
+  color: #241a13;
+  line-height: 1.45;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #fbf5ee;
+}
+
+/* MINI HIGHLIGHTS */
+
+.mini-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mini-stat {
+  padding: 0.95rem;
+  border-radius: 16px;
+  background: #fbf5ee;
+  border: 1px solid #efe1d3;
+}
+
+.mini-stat span {
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+}
+
+.mini-stat strong {
+  color: #1c1510;
+  line-height: 1.4;
+}
+
+/* FACT CARDS */
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fact-card {
+  padding: 1.15rem;
+  min-height: 125px;
+}
+
+.fact-card span {
+  margin-bottom: 0.45rem;
+  font-size: 0.7rem;
+}
+
+.fact-card strong {
+  display: block;
+  color: #1c1510;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.fact-card small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #77685d;
+  line-height: 1.45;
+}
+
+.empty-row {
+  color: #8b7d72;
+  font-style: italic;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 980px) {
+  .stats-grid,
+  .fact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .eoy-stats-page {
+    width: min(100% - 24px, 1280px);
+    padding: 1.5rem 0 3rem;
+  }
+
+  .stats-hero {
+    padding: 1.4rem;
+    border-radius: 20px;
+  }
+
+  .stats-grid,
+  .fact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-card {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 560px;
+  }
+}
+
+/* FINAL TABLE LAYOUT FIXES */
+
+.table-grid .stats-card.full-row,
+.table-grid .stats-card.wide {
+  grid-column: 1 / -1 !important;
+}
+
+.stats-card {
+  overflow: hidden;
+}
+
+.stats-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stats-card th,
+.stats-card td {
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Scrollable table body */
+.stats-card table tbody {
+  display: block;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.stats-card table thead,
+.stats-card table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* TOP 10 ARTISTS */
+#topArtistsBody td:nth-child(1),
+#topArtistsBody ~ tr td:nth-child(1) {
+  width: 10%;
+}
+
+#topArtistsBody td:nth-child(2) {
+  width: 28%;
+}
+
+#topArtistsBody td:nth-child(3) {
+  width: 14%;
+}
+
+#topArtistsBody td:nth-child(4) {
+  width: 48%;
+}
+
+/* TOP 10 UMBRELLAS */
+#topUmbrellasBody td:nth-child(1) {
+  width: 25%;
+}
+
+#topUmbrellasBody td:nth-child(2) {
+  width: 12%;
+}
+
+#topUmbrellasBody td:nth-child(3) {
+  width: 35%;
+}
+
+#topUmbrellasBody td:nth-child(4) {
+  width: 28%;
+}
+
+/* RECURRING ARTISTS + UMBRELLAS */
+#artists2PlusBody td:nth-child(1),
+#artists3PlusBody td:nth-child(1),
+#artists5PlusBody td:nth-child(1),
+#umbrellas2PlusBody td:nth-child(1),
+#umbrellas3PlusBody td:nth-child(1),
+#umbrellas5PlusBody td:nth-child(1) {
+  width: 32%;
+}
+
+#artists2PlusBody td:nth-child(2),
+#artists3PlusBody td:nth-child(2),
+#artists5PlusBody td:nth-child(2),
+#umbrellas2PlusBody td:nth-child(2),
+#umbrellas3PlusBody td:nth-child(2),
+#umbrellas5PlusBody td:nth-child(2) {
+  width: 53%;
+}
+
+#artists2PlusBody td:nth-child(3),
+#artists3PlusBody td:nth-child(3),
+#artists5PlusBody td:nth-child(3),
+#umbrellas2PlusBody td:nth-child(3),
+#umbrellas3PlusBody td:nth-child(3),
+#umbrellas5PlusBody td:nth-child(3) {
+  width: 15%;
+  text-align: right;
+}
+
+/* Match header widths */
+.stats-card table th:nth-child(1) {
+  width: 32%;
+}
+
+.stats-card table th:nth-child(2) {
+  width: 53%;
+}
+
+.stats-card table th:nth-child(3) {
+  width: 15%;
+}
+
+.stats-card.wide table th:nth-child(1) {
+  width: 25%;
+}
+
+.stats-card.wide table th:nth-child(2) {
+  width: 12%;
+}
+
+.stats-card.wide table th:nth-child(3) {
+  width: 35%;
+}
+
+.stats-card.wide table th:nth-child(4) {
+  width: 28%;
+}
+
+/* Top Artists special header */
+#topArtistsBody {
+  max-height: 520px;
+}
+
+#topArtistsBody tr td:nth-child(1) {
+  width: 10%;
+}
+
+#topArtistsBody tr td:nth-child(2) {
+  width: 28%;
+}
+
+#topArtistsBody tr td:nth-child(3) {
+  width: 14%;
+}
+
+#topArtistsBody tr td:nth-child(4) {
+  width: 48%;
+}
+
+/* Scrollbar */
+.stats-card table tbody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.stats-card table tbody::-webkit-scrollbar-thumb {
+  background: #c8b9a7;
+  border-radius: 999px;
+}
+
+.stats-card table tbody::-webkit-scrollbar-track {
+  background: #f5eee7;
+  border-radius: 999px;
+}
+
+.top-artists-card table th:nth-child(1) {
+  width: 10%;
+}
+
+.top-artists-card table th:nth-child(2) {
+  width: 28%;
+}
+
+.top-artists-card table th:nth-child(3) {
+  width: 14%;
+}
+
+.top-artists-card table th:nth-child(4) {
+  width: 48%;
+}
+
+#artistHighlights,
+#umbrellaHighlights {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#artistHighlights .mini-stat,
+#umbrellaHighlights .mini-stat {
+  min-height: 82px;
+}

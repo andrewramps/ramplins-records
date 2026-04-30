@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Albumle | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="../subpage-header.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="albumle.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="../index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../albums.html">Albums</a></li>
+            <li><a href="../stats.html">Stats</a></li>
+            <li><a href="../endofyear.html">End of Year CD</a></li>
+            <li><a href="../artist-profile.html">Artist Profile</a></li>
+            <li><a href="../umbrella-artist.html">Umbrella Artists</a></li>
+
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle active" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="../games.html" class="active">Games</a></li>
+                <li><a href="../randomiser.html">Randomiser</a></li>
+                <li><a href="../login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="albumle-page">
+      <section class="albumle-hero">
+        <p class="eyebrow">Album Guessing Game</p>
+
+        <div class="title-row">
+         <h1>Albumle</h1>
+
+         <button class="help-button" id="helpButton" type="button" aria-label="How to play">
+          ?
+         </button>
+
+         <button class="stats-button" id="statsButton" type="button" aria-label="View stats">
+          📊
+         </button>
+        </div>
+
+        <div class="help-popup" id="helpPopup">
+  <h2>How it works</h2>
+
+  <div class="rule-group">
+    <div class="rule">
+      <span class="dot green"></span>
+      <p><strong>Correct</strong> — exact match</p>
+    </div>
+
+    <div class="rule">
+      <span class="dot yellow"></span>
+      <p><strong>Close</strong> — partially correct</p>
+    </div>
+
+    <div class="rule">
+      <span class="dot grey"></span>
+      <p><strong>Incorrect</strong></p>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="rule-list">
+    Answer is yellow if...
+    <p><strong>Artist:</strong> same starting letter</p>
+    <p><strong>Year:</strong> within ±5 years</p>
+    <p><strong>Nationality:</strong> same continent</p>
+    <p><strong>Genre:</strong> Appears in another genre slot</p>
+  </div>
+</div>
+
+        <div class="stats-row">
+          <article class="stat-card">
+            <span>Day</span>
+            <strong id="dayNumber">#001</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Date</span>
+            <strong id="todayDate">—</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Streak</span>
+            <strong id="streakCount">0 🔥</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="guess-table-wrap">
+          <table class="guess-table">
+            <thead>
+              <tr>
+                <th>Guess</th>
+                <th>Album</th>
+                <th>Artist</th>
+                <th>Year</th>
+                <th>Nationality</th>
+                <th>Umbrella Artist</th>
+                <th>Genre 1</th>
+                <th>Genre 2</th>
+                <th>Genre 3</th>
+              </tr>
+            </thead>
+
+            <tbody id="guessTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot correct"></i> Correct</span>
+          <span><i class="legend-dot close"></i> Close</span>
+          <span><i class="legend-dot wrong"></i> Incorrect</span>
+        </div>
+      </section>
+
+      <section class="search-card">
+        <label for="albumSearch">Search Album / Artist</label>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            id="albumSearch"
+            type="text"
+            autocomplete="off"
+            placeholder="Type album or artist name..."
+          />
+        </div>
+
+<div class="result-modal" id="resultModal">
+  <div class="result-box">
+    <div class="result-top">
+      <button class="back-to-puzzle" id="resultClose" type="button">Back to puzzle</button>
+      <button class="result-close" type="button" id="resultX">×</button>
+    </div>
+
+    <div class="result-icon" id="resultIcon">★</div>
+
+    <h2 id="resultTitle">Statistics</h2>
+    <p id="resultSubtitle"></p>
+
+    <h3>Statistics</h3>
+
+    <div class="result-stats">
+      <article>
+        <strong id="statPlayed">0</strong>
+        <span>Played</span>
+      </article>
+
+      <article>
+        <strong id="statWins">0</strong>
+        <span>Wins</span>
+      </article>
+
+      <article>
+        <strong id="statWinPercent">0</strong>
+        <span>Win %</span>
+      </article>
+
+      <article>
+        <strong id="statStreak">0</strong>
+        <span>Current Streak</span>
+      </article>
+
+      <article>
+        <strong id="statMaxStreak">0</strong>
+        <span>Max Streak</span>
+      </article>
+    </div>
+
+    <h3>Guess Distribution</h3>
+
+    <div class="guess-distribution" id="guessDistribution"></div>
+
+    <div class="next-game">
+      <span>Next Albumle</span>
+      <strong id="nextGameTimer">--:--:--</strong>
+    </div>
+  </div>
+</div>
+
+        <div id="searchResults" class="search-results"></div>
+        <p id="gameMessage" class="game-message"></p>
+      </section>
+    </main>
+
+    <script type="module" src="../subpage-header.js"></script>
+    <script type="module" src="albumle.js"></script>
+  </div>
+</body>
+</html>

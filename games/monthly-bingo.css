@@ -1,0 +1,264 @@
+.bingo-page {
+  width: min(100% - 2rem, 1180px);
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+
+.bingo-hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 2rem;
+}
+
+.bingo-hero h1 {
+  margin: 0.4rem 0 0.8rem;
+  font-size: clamp(3rem, 8vw, 5.8rem);
+  line-height: 0.9;
+  color: #241d1a;
+}
+
+.bingo-hero p {
+  line-height: 1.7;
+  color: #4e4740;
+}
+
+.bingo-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stat-box {
+  background: #f4f0ea;
+  border-radius: 1.1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-box span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #756b62;
+}
+
+.stat-box strong {
+  font-size: 1.6rem;
+  color: #241d1a;
+}
+
+.bingo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.bingo-actions button,
+.archive-header button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.25rem;
+  background: #241d1a;
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#archiveButton,
+#failBoardButton {
+  background: #f0ebe5;
+  color: #241d1a;
+  border: 1px solid rgba(36, 29, 26, 0.12);
+}
+
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8rem;
+}
+
+.bingo-square {
+  min-height: 145px;
+  border: 1px solid rgba(36, 29, 26, 0.1);
+  border-radius: 1.1rem;
+  padding: 0.9rem;
+  background: white;
+  box-shadow: 0 14px 30px rgba(36, 29, 26, 0.08);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bingo-square span {
+  width: fit-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: #f0ebe5;
+  color: #241d1a;
+  font-weight: 900;
+  font-size: 0.75rem;
+}
+
+.bingo-square strong {
+  color: #241d1a;
+  line-height: 1.35;
+  font-size: 0.95rem;
+}
+
+.bingo-square em {
+  margin-top: auto;
+  color: #655b53;
+  font-size: 0.8rem;
+}
+
+.bingo-square.is-complete {
+  background: #241d1a;
+  color: white;
+}
+
+.bingo-square.is-complete span {
+  background: #5ca65c;
+  color: white;
+}
+
+.bingo-square.is-complete strong,
+.bingo-square.is-complete em {
+  color: white;
+}
+
+.empty-board {
+  grid-column: 1 / -1;
+  background: white;
+  border-radius: 1.2rem;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(36, 29, 26, 0.08);
+  font-weight: 900;
+}
+
+.bingo-message {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 900;
+  color: #241d1a;
+}
+
+.archive-panel {
+  margin-top: 2rem;
+  background: white;
+  border-radius: 1.4rem;
+  padding: 1.2rem;
+  box-shadow: 0 18px 45px rgba(36, 29, 26, 0.1);
+}
+
+.archive-panel.hidden {
+  display: none;
+}
+
+.archive-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.archive-header h2 {
+  margin: 0;
+  color: #241d1a;
+}
+
+.archive-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.archive-item {
+  border: 1px solid rgba(36, 29, 26, 0.1);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #faf7f1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.archive-item strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #241d1a;
+}
+
+.archive-item span {
+  color: #5d554f;
+}
+
+@media (max-width: 850px) {
+  .bingo-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .bingo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bingo-square {
+    min-height: 125px;
+  }
+}
+
+@media (max-width: 460px) {
+  .bingo-page {
+    width: min(100% - 1rem, 1180px);
+  }
+
+  .bingo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.archive-item .archive-load-btn {
+  all: unset !important;
+  display: block !important;
+  width: 100% !important;
+  cursor: pointer !important;
+}
+
+.archive-item .archive-load-btn strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #241d1a;
+  margin-bottom: 0.35rem;
+}
+
+.archive-item .archive-load-btn span {
+  display: block;
+  color: #6a625c;
+  font-weight: 700;
+}
+
+.archive-actions button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.archive-actions button[data-action="rename"] {
+  background: #efe8df;
+  color: #241d1a;
+}
+
+.archive-actions button[data-action="delete"] {
+  background: #9b2f24;
+  color: #fff;
+}

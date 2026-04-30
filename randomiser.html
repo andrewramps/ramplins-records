@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Randomiser | Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="albums.css" />
+  <link rel="stylesheet" href="randomiser.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+  <div class="header-inner">
+    <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+    <div class="brand-wrap">
+      <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+        <span>Ramplins'<br />Records</span>
+      </a>
+      <p class="tagline">The Ultimate Music Database</p>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html" >End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html"class="active">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+        </li>
+      </ul>
+      
+    </nav>
+  </div>
+</header>
+
+    <main class="randomiser-page">
+      <section class="page-hero">
+        <div class="page-hero-inner">
+          <p class="eyebrow">Randomiser</p>
+          <h1>What should you listen to next?</h1>
+          <p class="page-intro">
+            Here are three random albums from your collection. Pick one or reroll for three more.
+          </p>
+        </div>
+      </section>
+
+      <section class="randomiser-section">
+        <div id="randomAlbumsGrid" class="albums-grid"></div>
+
+        <div class="reroll-wrap">
+          <button id="rerollBtn" class="reroll-btn" type="button">Reroll</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="randomiser.js"></script>
+</body>
+</html>

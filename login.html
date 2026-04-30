@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Login | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+
+        <button class="back-button" type="button" onclick="history.back()">
+          ← Back
+        </button>
+
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+      </div>
+    </header>
+
+    <main class="login-page">
+      <section class="login-card">
+        <div class="login-logo">
+          <span>Ramplins'<br />Records</span>
+        </div>
+
+        <h1>Welcome back</h1>
+        <p>Login, create an account, or logout from your current session.</p>
+
+        <form id="authForm">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="Enter your email" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" required />
+
+          <button type="submit" id="loginBtn">Login</button>
+          <button type="button" id="signupBtn" class="secondary-btn">Create Account</button>
+          <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+        </form>
+
+        <p id="authMessage" class="auth-message"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

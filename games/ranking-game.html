@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albums | Ramplins' Records</title>
+  
+  <link rel="stylesheet" href="../subpage-header.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="ranking-game.css" />
+</head>
+<body>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="header-inner">
+    <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+    <div class="brand-wrap">
+      <a href="../index.html" class="logo-box" aria-label="Ramplins' Records home">
+        <span>Ramplins'<br />Records</span>
+      </a>
+      <p class="tagline">The Ultimate Music Database</p>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../albums.html">Albums</a></li>
+        <li><a href="../stats.html">Stats</a></li>
+        <li><a href="../endofyear.html">End of Year CD</a></li>
+        <li><a href="../artist-profile.html">Artist Profile</a></li>
+        <li><a href="../umbrella-artist.html">Umbrella Artists</a></li>
+        <li class="nav-item dropdown">
+          <button class="dropdown-toggle" type="button" aria-expanded="false">
+            More ▾
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="../games.html"class="active">Games</a></li>
+            <li><a href="../randomiser.html">Randomiser</a></li>
+            <li><a href="../login.html">Login</a></li>
+          </ul>
+        </li>
+      </ul>
+      
+    </nav>
+  </div>
+</header>
+
+    <main class="games-page">
+      <section class="games-hero">
+        <p class="eyebrow">THE RANKING GAME</p>
+        <h1>Build and save your own album top lists</h1>
+        <p class="hero-copy">
+          Filter the collection by year, genre, artist, and nationality, then rank the results into a top list.
+          Save multiple versions so you can revisit the same category and compare how your choices change over time.
+        </p>
+      </section>
+
+      <section class="games-panel filters-panel">
+        <div class="panel-heading">
+          <h2>Start a new ranking</h2>
+          <p>Create a filtered pool, then build your list from there.</p>
+        </div>
+
+        <div class="filters-grid">
+          <div class="field">
+            <label for="yearFilter">Year</label>
+            <select id="yearFilter">
+              <option value="">All years</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="genreFilter">Genre</label>
+            <select id="genreFilter">
+              <option value="">All genres</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="artistFilter">Artist</label>
+            <select id="artistFilter">
+              <option value="">All artists</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="nationalityFilter">Nationality</label>
+            <select id="nationalityFilter">
+              <option value="">All nationalities</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters-actions">
+          <button id="loadPoolButton" class="primary-btn" type="button">Load albums</button>
+          <button id="resetFiltersButton" class="secondary-btn" type="button">Reset filters</button>
+          <button id="clearCurrentButton" class="secondary-btn" type="button">Clear ranking</button>
+          <button id="toggleSaveFormButton" class="secondary-btn" type="button">Save ranking</button>
+        </div>
+
+        <div id="poolSummary" class="pool-summary">
+          No pool loaded yet.
+        </div>
+      </section>
+
+      <section id="savePanel" class="games-panel save-panel hidden-save-panel">
+        <div class="save-panel-top">
+          <h2>Save ranking</h2>
+          <button
+            id="closeSaveFormButton"
+            class="save-close-btn"
+            type="button"
+            aria-label="Close save form"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="save-grid compact-save-grid">
+          <div class="field">
+            <label for="rankingName">Ranking name</label>
+            <input
+              id="rankingName"
+              type="text"
+              placeholder="e.g. Best of 1997 v1"
+              maxlength="120"
+            />
+          </div>
+
+          <div class="field">
+            <label for="rankingNotes">Notes</label>
+            <textarea
+              id="rankingNotes"
+              rows="2"
+              placeholder="Optional notes"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="filters-preview compact-filters-preview">
+          <strong>Current filters:</strong>
+          <span id="filtersPreview">None selected</span>
+        </div>
+
+        <div class="filters-actions compact-save-actions">
+          <button id="saveRankingButton" class="primary-btn" type="button">Save</button>
+        </div>
+
+        <p id="saveMessage" class="save-message"></p>
+      </section>
+
+      <section class="ranking-columns-wrap">
+        <div class="columns-grid columns-grid-two">
+          <section class="list-column">
+            <div class="column-header">
+              <h3>Album pool</h3>
+              <span id="contendersCount" class="count-pill">0</span>
+            </div>
+            <div id="contendersList" class="cards-list"></div>
+          </section>
+
+          <section class="list-column list-column-featured">
+            <div class="column-header">
+              <h3>Top list</h3>
+              <span id="rankedCount" class="count-pill">0</span>
+            </div>
+            <div id="rankedList" class="cards-list ranked-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../subpage-header.js"></script>
+  <script type="module" src="ranking-game.js"></script>
+</body>
+</html>

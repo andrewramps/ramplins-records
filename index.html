@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+    </header>
+
+    <section class="hero hero-full" aria-label="Homepage banner">
+  <div class="hero-inner">
+    <div class="hero-copy">
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="now-listening-section">
+        <div class="now-listening-box">
+          <h2>Now Listening</h2>
+          <p class="now-listening-subtext">Search an album and click it to log a listen.</p>
+
+          <div class="now-listening-search">
+            <input
+              type="text"
+              id="nowListeningSearch"
+              placeholder="Search album or artist..."
+              autocomplete="off"
+            />
+            <div id="nowListeningResults" class="now-listening-results"></div>
+          </div>
+
+          <div id="currentNowListening" class="current-now-listening">
+            <p class="now-listening-empty">Nothing logged yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro" aria-label="Website introduction">
+        <p>
+          Ramplins’ Records is a fully interactive music collection site built to track, explore and analyse a growing catalogue of albums. You can browse the full library, search for specific records, filter by genre, explore umbrella artists, view detailed statistics, and track patterns across years, decades and artists. The site also includes End of Year CDs, music games, saved rankings, and a random record generator for when you don’t know what to play next. Built one album at a time, Ramplins’ Records turns a personal collection into a living archive of music.
+        </p>
+      </section>
+    </main>
+  </div>
+
+<div id="albumleHomePopup" class="albumle-home-popup hidden">
+  <button id="closeAlbumleHomePopup" class="albumle-popup-close" type="button">×</button>
+
+  <h2>Have you completed today’s Albumle?</h2>
+  <p>Test your music knowledge and keep your streak alive.</p>
+
+  <a href="games/albumle.html" class="albumle-popup-link">
+    Play today’s Albumle
+  </a>
+</div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="index.js"></script>
+  
+</body>
+</html>

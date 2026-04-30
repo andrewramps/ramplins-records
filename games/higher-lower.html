@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Higher or Lower | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="../subpage-header.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="higher-lower.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="../index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../albums.html">Albums</a></li>
+            <li><a href="../stats.html">Stats</a></li>
+            <li><a href="../endofyear.html">End of Year CD</a></li>
+            <li><a href="../artist-profile.html">Artist Profile</a></li>
+            <li><a href="../umbrella-artist.html">Umbrella Artists</a></li>
+
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle active" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="../games.html" class="active">Games</a></li>
+                <li><a href="../randomiser.html">Randomiser</a></li>
+                <li><a href="../login.html">Login</a></li>
+              </ul>
+            </li>
+        </nav>
+      </div>
+    </header>
+
+    <main class="higher-lower-page">
+      <section class="higher-lower-hero">
+        <h1>Earlier or Later</h1>
+      </section>
+
+      <section class="score-strip">
+        <div class="stat-box">
+          <span>Score</span>
+          <strong id="currentScore">0</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Previous</span>
+          <strong id="previousScore">0</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>High score</span>
+          <strong id="highScore">0</strong>
+        </div>
+      </section>
+
+      <section class="battle-card">
+        <article class="album-side known-side">
+          <span class="side-label">Known album</span>
+          <h2 id="leftAlbum">Loading...</h2>
+          <p id="leftArtist"></p>
+          <strong id="leftYear" class="year-pill">—</strong>
+        </article>
+
+        <div class="choice-panel">
+          <p>Was the mystery album released...</p>
+
+          <button id="earlierButton" type="button">Earlier ↓</button>
+<button id="equalButton" type="button">Equal =</button>
+<button id="laterButton" type="button">Later ↑</button>
+          <p id="resultMessage" class="result-message"></p>
+        </div>
+
+        <article class="album-side mystery-side">
+          <span class="side-label">Mystery album</span>
+          <h2 id="rightAlbum">Loading...</h2>
+          <p id="rightArtist"></p>
+          <strong id="rightYear" class="year-pill hidden-year">?</strong>
+        </article>
+      </section>
+
+      <div class="game-actions">
+        <button id="statsButton" type="button">Stats</button>
+        <button id="newGameButton" type="button">New game</button>
+      </div>
+
+      <div id="resultModal" class="result-modal hidden">
+        <div class="result-modal-card">
+          <h2 id="modalTitle"></h2>
+          <div id="modalMessage"></div>
+          <button id="modalButton" type="button">Play again</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../subpage-header.js"></script>
+  <script type="module" src="higher-lower.js"></script>
+</body>
+</html>

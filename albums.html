@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albums | Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="albums.css" />
+</head>
+<body>
+  <div class="site-shell">
+<header class="site-header">
+  <div class="header-inner">
+    <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+    <div class="brand-wrap">
+      <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+        <span>Ramplins'<br />Records</span>
+      </a>
+      <p class="tagline">The Ultimate Music Database</p>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+  <ul class="nav-list">
+    <li><a href="index.html" data-page="home">Home</a></li>
+    <li><a href="albums.html" data-page="albums" class="active">Albums</a></li>
+    <li><a href="stats.html" data-page="stats">Stats</a></li>
+    <li><a href="endofyear.html" data-page="endofyear">End of Year CD</a></li>
+    <li><a href="artist-profile.html">Artist Profile</a></li>
+    <li><a href="umbrella-artist.html" data-page="umbrella">Umbrella Artists</a></li>
+    <li class="nav-item dropdown">
+      <button class="dropdown-toggle" type="button" aria-expanded="false" data-page="more">
+        More ▾
+      </button>
+      <ul class="dropdown-menu">
+        <li><a href="games.html" data-page="games">Games</a></li>
+        <li><a href="randomiser.html" data-page="randomiser">Randomiser</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</header>
+
+    <main class="albums-page">
+      <section class="page-hero">
+        <div class="page-hero-inner">
+          <h1>Browse every album in your collection</h1>
+          <p class="page-intro">
+            Explore your full collection by album, artist, year, nationality, genre or umbrella artist.
+            Use the filters below to navigate your archive.
+          </p>
+        </div>
+      </section>
+
+      <section class="controls-section" aria-label="Album search and filters">
+        <div class="controls-search-full">
+          <label for="searchInput">Search</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search album, artist, year, nationality, genre or umbrella artist"
+          />
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="genreFilter1">Genre</label>
+            <select id="genreFilter1">
+              <option value="all">All genres</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="matchMode">Match</label>
+            <select id="matchMode">
+              <option value="or">Either</option>
+              <option value="and">Exact</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="genreFilter2">Genre</label>
+            <select id="genreFilter2">
+              <option value="none">None</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <button id="addAlbumButton" class="add-album-button" type="button">+ Add Album</button>
+          <button id="addGenreButton" class="add-album-button" type="button">+ Add Genre</button>
+          <button id="resetFiltersButton" class="reset-filters-button" type="button">
+            Reset Filters
+          </button>
+        </div>
+
+        <div class="results-bar">
+          <p id="resultsCount">Loading albums...</p>
+        </div>
+      </section>
+
+      <section class="albums-section" aria-label="Album results">
+        <div id="albumsGrid" class="albums-grid"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <h2>No albums found</h2>
+          <p>Try changing your search or filter settings.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="addAlbumModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeAddAlbumBtn" class="modal-close" aria-label="Close album form">
+        &times;
+      </button>
+
+      <h2 id="albumModalTitle">Add Album</h2>
+
+      <form id="addAlbumForm" class="add-album-form">
+        <div class="form-group">
+          <label for="album">Album</label>
+          <input type="text" id="album" name="album" required />
+        </div>
+
+        <div class="form-group">
+          <label for="artist">Artist</label>
+          <input type="text" id="artist" name="artist" required />
+        </div>
+
+        <div class="form-group">
+          <label for="nationality">Nationality</label>
+          <input type="text" id="nationality" name="nationality" />
+        </div>
+
+        <div class="form-group">
+          <label for="year">Year</label>
+          <input type="number" id="year" name="year" min="0" max="3000" />
+        </div>
+
+        <div class="form-group">
+          <label for="info">Info</label>
+          <textarea id="info" name="info" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="umbrella_artist">Umbrella Artist</label>
+          <input type="text" id="umbrella_artist" name="umbrella_artist" />
+        </div>
+
+        <div class="form-group">
+          <label for="genre_1">Genre 1</label>
+          <select id="genre_1" name="genre_1">
+            <option value="">Select genre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="genre_2">Genre 2</label>
+          <select id="genre_2" name="genre_2">
+            <option value="">Select genre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="genre_3">Genre 3</label>
+          <select id="genre_3" name="genre_3">
+            <option value="">Select genre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating</label>
+          <input type="number" id="rating" name="rating" min="1" max="5" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="saveAlbumBtn" class="save-btn">Save Album</button>
+          <button type="button" id="cancelAddAlbumBtn" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="addGenreModal" class="modal hidden">
+    <div class="modal-content modal-content-small">
+      <button id="closeAddGenreBtn" class="modal-close" aria-label="Close genre form">
+        &times;
+      </button>
+
+      <h2>Add Genre</h2>
+
+      <form id="addGenreForm" class="add-album-form">
+        <div class="form-group">
+          <label for="genreName">Genre Name</label>
+          <input type="text" id="genreName" name="genreName" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save Genre</button>
+          <button type="button" id="cancelAddGenreBtn" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script type="module" src="subpage-header.js"></script> 
+  <script type="module" src="albums.js"></script>
+</body>
+</html>

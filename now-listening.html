@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Now Listening | Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="now-listening.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html" class="active">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="nl-page">
+      <section class="nl-hero">
+        <div class="nl-hero-copy">
+          <p class="nl-eyebrow">Listening Dashboard</p>
+          <h1>Now Listening</h1>
+          <p class="nl-hero-text">
+            A cleaner view of your logged listening history, headline trends, logged listening stats.
+          </p>
+        </div>
+      </section>
+
+      <div class="nl-stats-grid">
+        <article class="nl-stat-card">
+          <div class="nl-stat-main">
+            <span class="nl-stat-label">Total Listens</span>
+          </div>
+          <span class="nl-stat-value" id="statTotalListens">—</span>
+        </article>
+
+        <article class="nl-stat-card">
+          <div class="nl-stat-main">
+            <span class="nl-stat-label">Unique Artists</span>
+          </div>
+          <span class="nl-stat-value" id="statUniqueArtists">—</span>
+        </article>
+
+        <article class="nl-stat-card">
+          <div class="nl-stat-main">
+            <span class="nl-stat-label">Unique Albums</span>
+          </div>
+          <span class="nl-stat-value" id="statUniqueAlbums">—</span>
+        </article>
+
+        <article class="nl-stat-card">
+          <div class="nl-stat-main">
+            <span class="nl-stat-label">Unique Genres</span>
+          </div>
+          <span class="nl-stat-value" id="statUniqueGenres">—</span>
+        </article>
+
+        <article class="nl-stat-card nl-stat-card-feature">
+          <span class="nl-stat-label">Top Artist</span>
+          <span class="nl-stat-answer" id="statTopArtistLabel">—</span>
+          <span class="nl-stat-meta" id="statTopArtistCount">—</span>
+        </article>
+
+        <article class="nl-stat-card nl-stat-card-feature">
+          <span class="nl-stat-label">Top Genre</span>
+          <span class="nl-stat-answer" id="statTopGenreLabel">—</span>
+          <span class="nl-stat-meta" id="statTopGenreCount">—</span>
+        </article>
+
+        <article class="nl-stat-card nl-stat-card-feature">
+          <span class="nl-stat-label">Busiest Day</span>
+          <span class="nl-stat-answer" id="statTopDayLabel">—</span>
+          <span class="nl-stat-meta" id="statTopDayCount">—</span>
+        </article>
+
+        <article class="nl-stat-card nl-stat-card-feature">
+          <span class="nl-stat-label">Listening Days</span>
+          <span class="nl-stat-answer" id="statListeningDays">—</span>
+        </article>
+      </div>
+
+      <section class="nl-section">
+        <div class="nl-dashboard-grid">
+          <article class="nl-panel-card">
+            <div class="nl-panel-head">
+              <h3>Listening Summary</h3>
+            </div>
+
+            <div class="nl-insights-grid">
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Albums Logged</span>
+                <span class="nl-insight-value" id="statAlbumsLogged">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Average Listens Per Day</span>
+                <span class="nl-insight-value" id="statAvgListensPerDay">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Longest Listening Streak</span>
+                <span class="nl-insight-value" id="statLongestStreak">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Artists Logged Once</span>
+                <span class="nl-insight-value" id="statArtistsOnce">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Top Album</span>
+                <span class="nl-insight-value nl-insight-value-small" id="statTopAlbum">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Top Umbrella Artist</span>
+                <span class="nl-insight-value nl-insight-value-small" id="statTopUmbrella">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Earliest Listen</span>
+                <span class="nl-insight-value nl-insight-value-small" id="statEarliestListen">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Latest Listen</span>
+                <span class="nl-insight-value nl-insight-value-small" id="statLatestListen">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Top Release Year</span>
+                <span class="nl-insight-value" id="statTopYear">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Most Common Decade</span>
+                <span class="nl-insight-value" id="statTopDecade">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Most Common Nationality</span>
+                <span class="nl-insight-value" id="statTopNationality">—</span>
+              </article>
+
+              <article class="nl-insight-card">
+                <span class="nl-insight-label">Average Rating</span>
+                <span class="nl-insight-value" id="statAverageRating">—</span>
+              </article>
+            </div>
+          </article>
+
+          <article class="nl-panel-card">
+            <div class="nl-panel-head">
+              <h3>Top Artists</h3>
+            </div>
+            <div class="nl-ranking-list" id="topArtistsList">
+              <div class="nl-ranking-empty">Loading...</div>
+            </div>
+          </article>
+
+          <article class="nl-panel-card">
+            <div class="nl-panel-head">
+              <h3>Top Genres</h3>
+            </div>
+            <div class="nl-ranking-list" id="topGenresList">
+              <div class="nl-ranking-empty">Loading...</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nl-section">
+        <div class="nl-lower-grid">
+          <article class="nl-panel-card">
+            <div class="nl-panel-head">
+              <h3>Listening by Weekday</h3>
+              <p>How your logs are spread across the week.</p>
+            </div>
+            <div class="nl-weekday-list" id="weekdayList">
+              <div class="nl-ranking-empty">Loading...</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nl-card nl-timeline-card">
+  <div class="nl-section-heading">
+    <h2>Listening Over Time</h2>
+    <p>Every day you have logged albums.</p>
+  </div>
+
+  <div id="dailyTimelineGraph" class="daily-timeline-graph"></div>
+</section>
+
+      <section class="nl-section">
+        <div class="nl-table-card">
+          <div class="nl-table-head">
+            <div>
+              <h2>Listening Log</h2>
+              <p>Every album logged through the homepage Now Listening box.</p>
+            </div>
+
+            <div class="listening-log-actions">
+              <div class="nl-table-summary" id="tableSummary">Loading...</div>
+              <button id="clearListeningLogBtn" class="clear-log-btn" type="button">
+                Clear listening log
+              </button>
+            </div>
+          </div>
+
+          <div class="nl-table-controls">
+            <div class="nl-table-controls-left">
+              <label for="rowsPerPageSelect">Show</label>
+              <select id="rowsPerPageSelect" class="nl-rows-select">
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <span>per page</span>
+            </div>
+
+            <div class="nl-table-controls-right" id="paginationInfo">
+              Page 1 of 1
+            </div>
+          </div>
+
+          <div class="nl-table-wrap">
+            <table class="nl-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Album</th>
+                  <th>Artist</th>
+                  <th>Year</th>
+                  <th>Rating</th>
+                  <th>Genre 1</th>
+                  <th>Genre 2</th>
+                  <th>Genre 3</th>
+                  <th>Umbrella Artist</th>
+                  <th>Nationality</th>
+                </tr>
+              </thead>
+              <tbody id="nowListeningTableBody">
+                <tr>
+                  <td colspan="10" class="nl-table-message">Loading listening log...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="nl-pagination">
+            <button id="prevPageBtn" class="nl-page-btn" type="button">Previous</button>
+            <span id="currentPageLabel" class="nl-page-label">Page 1</span>
+            <button id="nextPageBtn" class="nl-page-btn" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="now-listening.js"></script>
+</body>
+</html>

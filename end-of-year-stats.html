@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>End of Year CD Stats | Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="end-of-year-stats.css" />
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html" class="active">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="eoy-stats-page">
+      <section class="stats-hero">
+        <p class="eyebrow">End of Year CDs</p>
+        <h1>End of Year CD Stats</h1>
+        <p>
+          Deep stats for yearly picks, recurring artists, umbrella appearances,
+          comeback gaps and long-running favourites.
+        </p>
+      </section>
+
+      <section class="stats-grid" id="overviewCards"></section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Artist Stats</h2>
+          <p>Most featured artists, recurring appearances, year spans and streaks.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card wide top-artists-card">
+            <h3>Top 10 Artists By Appearances</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Artist</th>
+                  <th>Appearances</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="topArtistsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card full-row">
+            <h3>Artist Highlights</h3>
+            <div class="mini-list" id="artistHighlights"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Recurring Artists</h2>
+          <p>Artists who appear across several End of Year CDs.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Artists In 2 Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Artist</th>
+                  <th>Years</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="artists2PlusBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Artists In 3-4 Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Artist</th>
+                  <th>Years</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="artists3PlusBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card full-row">
+            <h3>Artists In 5+ Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Artist</th>
+                  <th>Years</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="artists5PlusBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Umbrella Stats</h2>
+          <p>Umbrella artists, total appearances, grouped artists and active years.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card wide">
+            <h3>Top 10 Umbrellas By Appearances</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Umbrella</th>
+                  <th>Appearances</th>
+                  <th>Artists</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="topUmbrellasBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card full-row">
+            <h3>Umbrella Highlights</h3>
+            <div class="mini-list" id="umbrellaHighlights"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Recurring Umbrellas</h2>
+          <p>Umbrellas appearing repeatedly across the archive.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Umbrellas In 2 Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Umbrella</th>
+                  <th>Years</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="umbrellas2PlusBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Umbrellas In 3-4 Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Umbrella</th>
+                  <th>Years</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="umbrellas3PlusBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card full-row">
+            <h3>Umbrellas In 5+ Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Umbrella</th>
+                  <th>Years</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="umbrellas5PlusBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Interesting Facts</h2>
+          <p>The biggest streaks, spans, gaps and umbrella-heavy years.</p>
+        </div>
+
+        <div class="fact-grid" id="interestingFacts"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="end-of-year-stats.js"></script>
+</body>
+</html>

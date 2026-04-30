@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Artist Profile | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="artist-profile.css" />
+</head>
+
+<body data-page="artist-profile">
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html" >End of Year CD</a></li>
+            <li><a href="artist-profile.html"class="active">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="artist-profile-page">
+      <section class="artist-profile-hero">
+        <p class="eyebrow">Collection Explorer</p>
+        <h1>Artist Profile</h1>
+        <p>Search any artist in your collection and view their albums, genres, years, ratings, umbrellas and collection patterns.</p>
+      </section>
+
+      <section class="artist-search-card">
+        <label for="artistSearch">Search artist</label>
+        <input id="artistSearch" type="text" placeholder="Type an artist name..." autocomplete="off" />
+        <div id="artistSuggestions" class="artist-suggestions hidden"></div>
+      </section>
+
+      <section id="artistProfilePanel" class="artist-profile-panel hidden">
+        <div class="artist-profile-header">
+          <div>
+            <p class="eyebrow">Artist</p>
+            <h2 id="profileArtistName">—</h2>
+            <p id="profileUmbrella">—</p>
+          </div>
+        </div>
+
+        <div class="artist-stat-grid">
+          <article class="artist-stat-card">
+            <span>Total albums</span>
+            <strong id="statAlbumCount">0</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>First year</span>
+            <strong id="statFirstYear">—</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>Latest year</span>
+            <strong id="statLatestYear">—</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>Years covered</span>
+            <strong id="statYearSpan">—</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>Average rating</span>
+            <strong id="statAverageRating">—</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>Highest rating</span>
+            <strong id="statHighestRating">—</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>Most common decade</span>
+            <strong id="statTopDecade">—</strong>
+          </article>
+
+          <article class="artist-stat-card">
+            <span>Genre count</span>
+            <strong id="statGenreCount">—</strong>
+          </article>
+        </div>
+
+        <div class="artist-detail-grid">
+          <section class="artist-detail-card">
+            <h3>Top genres</h3>
+            <div id="topGenresList" class="mini-list"></div>
+          </section>
+
+          <section class="artist-detail-card">
+            <h3>Decades</h3>
+            <div id="decadeList" class="mini-list"></div>
+          </section>
+
+          <section class="artist-detail-card">
+            <h3>Nationalities</h3>
+            <div id="nationalityList" class="mini-list"></div>
+          </section>
+
+          <section class="artist-detail-card">
+            <h3>Rating breakdown</h3>
+            <div id="ratingList" class="mini-list"></div>
+          </section>
+
+          <section class="artist-detail-card">
+            <h3>Umbrella stats</h3>
+            <div id="umbrellaStatsList" class="mini-list"></div>
+          </section>
+
+          <section class="artist-detail-card">
+            <h3>Collection highlights</h3>
+            <div id="highlightList" class="mini-list"></div>
+          </section>
+        </div>
+
+        <section class="artist-albums-card">
+          <h3>Albums</h3>
+          <div id="artistAlbumsList" class="artist-albums-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="artist-profile.js"></script>
+</body>
+</html>

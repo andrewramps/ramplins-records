@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>End of Year CD | Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="endofyear.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html" class="active">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="eoy-page">
+      <section class="eoy-hero">
+        <div class="eoy-hero-copy">
+          <p class="eoy-eyebrow">Archive Collection</p>
+          <h1>End of Year CD</h1>
+          <p class="eoy-hero-text">
+            Browse your yearly End of Year CD tracklists and explore recurring artists across the archive.
+          </p>
+        </div>
+      </section>
+
+      <section class="eoy-main-layout">
+        <aside class="eoy-sidebar">
+          <div class="eoy-card">
+            <div class="eoy-card-head">
+              <div>
+                <h2>Browse</h2>
+                <p>Select Recurring Artists or a year.</p>
+              </div>
+            </div>
+
+            <div class="eoy-year-list" id="yearList">
+              <div class="eoy-year-empty">Loading...</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="eoy-main-panel">
+          <section class="eoy-section" id="recurringPanel" hidden>
+            <div class="eoy-card">
+              <div class="eoy-card-head">
+                <div>
+                  <h2>Recurring Artists</h2>
+                  <p>Artists who appear on more than one End of Year CD.</p>
+                </div>
+                <div class="eoy-table-summary" id="recurringSummary">Loading...</div>
+              </div>
+
+              <div class="eoy-table-wrap">
+                <table class="eoy-table">
+                  <thead>
+                    <tr>
+                      <th>Artist</th>
+                      <th>Total</th>
+                      <th>Years</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recurringArtistsBody">
+                    <tr>
+                      <td colspan="3" class="eoy-table-message">Loading recurring artists...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="eoy-section" id="tracklistSection">
+            <div class="eoy-card">
+              <div class="eoy-card-head">
+                <div>
+                  <h2 id="tableTitle">Tracklist</h2>
+                  <p id="tableSubtitle">Loading selected year...</p>
+                </div>
+                <div class="eoy-table-summary" id="tableSummary">Loading...</div>
+              </div>
+
+              <div class="eoy-table-wrap">
+                <table class="eoy-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Artist</th>
+                      <th>Track Title</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trackTableBody">
+                    <tr>
+                      <td colspan="3" class="eoy-table-message">Loading tracklist...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="eoy-section eoy-full-width-section">
+        <div class="eoy-card">
+          <div class="eoy-card-head">
+            <div>
+              <h2>Selected CD Artist History</h2>
+              <p>Artists from this CD and their exact End of Year CD appearances.</p>
+            </div>
+            <div class="eoy-table-summary" id="historySummary">Loading...</div>
+          </div>
+
+          <div class="eoy-table-wrap">
+            <table class="eoy-table">
+              <thead>
+                <tr>
+                  <th>Artist</th>
+                  <th>Total Appearances</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="3" class="eoy-table-message">Loading artist history...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="eoy-section eoy-full-width-section">
+        <div class="eoy-card">
+          <div class="eoy-card-head">
+            <div>
+              <h2>Umbrella Artists</h2>
+              <p>Grouped artist view for this End of Year CD.</p>
+            </div>
+          </div>
+
+          <div class="eoy-table-wrap">
+            <table class="eoy-table" id="umbrellaArtistsTable">
+              <thead>
+                <tr>
+  <th>Umbrella Artist</th>
+  <th>Appearances</th>
+  <th>Artists</th>
+  <th>Years</th>
+</tr>
+              </thead>
+              <tbody id="umbrellaArtistsTableBody">
+                <tr>
+                  <td colspan="3" class="eoy-table-message">Loading umbrella artists...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<button class="cd-umbrella-fab" id="openCdUmbrellaBtn" type="button">
+  + CD Umbrella
+</button>
+
+<div class="cd-umbrella-modal hidden" id="cdUmbrellaModal">
+  <div class="cd-umbrella-modal-card">
+    <div class="cd-umbrella-modal-head">
+      <div>
+        <h2>Add CD Umbrella Artist</h2>
+        <p>Add multiple CD artists into one umbrella.</p>
+      </div>
+      <button class="cd-umbrella-close" id="closeCdUmbrellaBtn" type="button">×</button>
+    </div>
+
+    <form id="cdUmbrellaForm" class="cd-umbrella-form">
+      <label>
+        Umbrella name
+        <input id="cdUmbrellaNameInput" type="text" placeholder="e.g. BLUR UMBRELLA" required />
+      </label>
+
+      <label>
+        Search artists from End of Year CDs
+        <input id="cdUmbrellaArtistSearchInput" type="text" placeholder="Type artist name..." />
+      </label>
+
+      <div class="cd-umbrella-picker-list" id="cdUmbrellaArtistPickerList">
+        <div class="eoy-table-message">Type to search artists.</div>
+      </div>
+
+      <div class="cd-umbrella-selected-count" id="cdUmbrellaSelectedCount">
+        0 selected
+      </div>
+
+      <div class="cd-umbrella-actions">
+        <button type="button" id="cancelCdUmbrellaBtn" class="cd-umbrella-secondary">Cancel</button>
+        <button type="submit" class="cd-umbrella-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button class="add-eoy-fab" id="openAddEoyBtn" type="button">
+  + End of Year CD
+</button>
+
+<div class="add-eoy-modal hidden" id="addEoyModal">
+  <div class="add-eoy-modal-card">
+    <div class="add-eoy-modal-head">
+      <div>
+        <h2>Add End of Year CD</h2>
+        <p>Add a year, then add each artist and song.</p>
+      </div>
+      <button class="add-eoy-close" id="closeAddEoyBtn" type="button">×</button>
+    </div>
+
+    <form id="addEoyForm" class="add-eoy-form">
+      <label>
+        Year
+        <input id="eoyYearInput" type="number" placeholder="e.g. 2026" required />
+      </label>
+
+      <div id="eoySongRows" class="eoy-song-rows"></div>
+
+      <button type="button" id="addSongRowBtn" class="add-eoy-secondary">
+        + Add song
+      </button>
+
+      <div class="add-eoy-actions">
+        <button type="button" id="cancelAddEoyBtn" class="add-eoy-secondary">Cancel</button>
+        <button type="submit" class="add-eoy-primary">Save CD</button>
+      </div>
+    </form>
+  </div>
+</div>
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="endofyear.js"></script>
+</body>
+</html>

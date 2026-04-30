@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time-based Stats | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="time-based.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html"class="active">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="time-stats-page">
+      <section class="time-hero">
+        <p class="eyebrow">Years & Decades</p>
+        <h1>Time-based Stats</h1>
+        <p>
+          Explore how your collection changes across years, decades, gaps, streaks and musical eras.
+        </p>
+      </section>
+
+      <section class="stats-grid" id="overviewCards"></section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Interesting Time Facts</h2>
+          <p>The biggest year, longest gaps, strongest decades and timeline records.</p>
+        </div>
+
+        <div class="fact-grid" id="timeFacts"></div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Year Records</h2>
+          <p>The strongest and most varied individual years in your collection.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Top Years By Albums</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Year</th>
+                  <th>Albums</th>
+                  <th>Top Genre</th>
+                </tr>
+              </thead>
+              <tbody id="topYearsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Most Diverse Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Year</th>
+                  <th>Genres</th>
+                  <th>Artists</th>
+                </tr>
+              </thead>
+              <tbody id="diverseYearsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card full-row">
+            <h3>All Years Timeline</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Albums</th>
+                  <th>Genres</th>
+                  <th>Top Genre</th>
+                </tr>
+              </thead>
+              <tbody id="allYearsBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Decade Records</h2>
+          <p>Which decades dominate the archive and what styles define them.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Albums By Decade</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Decade</th>
+                  <th>Albums</th>
+                  <th>Artists</th>
+                  <th>Top Genre</th>
+                </tr>
+              </thead>
+              <tbody id="decadesBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Most Diverse Decades</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Decade</th>
+                  <th>Genres</th>
+                  <th>Artists</th>
+                  <th>Albums</th>
+                </tr>
+              </thead>
+              <tbody id="diverseDecadesBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Artist & Umbrella Time Records</h2>
+          <p>The artists and umbrellas with the biggest spans, gaps and multi-decade presence.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Artist Time Records</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Record</th>
+                  <th>Artist</th>
+                  <th>Value</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="artistTimeRecordsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Umbrella Time Records</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Record</th>
+                  <th>Umbrella</th>
+                  <th>Value</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="umbrellaTimeRecordsBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="time-based.js"></script>
+</body>
+</html>

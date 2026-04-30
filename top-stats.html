@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Stats | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="top-stats.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html"class="active">Stats</a></li>
+            <li><a href="endofyear.html" >End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="top-stats-page">
+      <section class="top-stats-hero">
+        <p class="eyebrow">Collection Records</p>
+        <h1>Top Stats</h1>
+        <p>
+          The biggest artists, umbrellas, genres, decades, year records and collection-wide highlights.
+        </p>
+      </section>
+
+      <section class="stats-grid" id="overviewCards"></section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Interesting Facts</h2>
+          <p>The headline records from the full collection.</p>
+        </div>
+
+        <div class="fact-grid" id="interestingFacts"></div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Top Artists & Umbrellas</h2>
+          <p>The most represented names across the archive.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Top 10 Artists</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Artist</th>
+                  <th>Total</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="topArtistsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Top 10 Umbrellas</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Umbrella</th>
+                  <th>Total</th>
+                  <th>Artists</th>
+                </tr>
+              </thead>
+              <tbody id="topUmbrellasBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Top Genres</h2>
+          <p>The most common genres and strongest genre combinations.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Top 10 Genres</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Genre</th>
+                  <th>Total</th>
+                  <th>Artists</th>
+                </tr>
+              </thead>
+              <tbody id="topGenresBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Top Genre Pairings</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Pairing</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="genrePairingsBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Top Years & Decades</h2>
+          <p>Which years and decades dominate the collection.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Top Years</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Year</th>
+                  <th>Albums</th>
+                </tr>
+              </thead>
+              <tbody id="topYearsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Top Decades</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Decade</th>
+                  <th>Albums</th>
+                  <th>Top Genre</th>
+                </tr>
+              </thead>
+              <tbody id="topDecadesBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="section-heading">
+          <h2>Streaks & Spans</h2>
+          <p>Artists and umbrellas with the longest runs, gaps and year spans.</p>
+        </div>
+
+        <div class="table-grid">
+          <article class="stats-card">
+            <h3>Artist Records</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Record</th>
+                  <th>Name</th>
+                  <th>Value</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="artistRecordsBody"></tbody>
+            </table>
+          </article>
+
+          <article class="stats-card">
+            <h3>Umbrella Records</h3>
+            <table class="umbrella-records-table">
+              <thead>
+                <tr>
+                  <th>Record</th>
+                  <th>Name</th>
+                  <th>Value</th>
+                  <th>Years</th>
+                </tr>
+              </thead>
+              <tbody id="umbrellaRecordsBody"></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="top-stats.js"></script>
+</body>
+</html>

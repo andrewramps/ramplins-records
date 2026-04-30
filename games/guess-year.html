@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Guess the Year | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="../subpage-header.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="guess-year.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="../index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../albums.html">Albums</a></li>
+            <li><a href="../stats.html">Stats</a></li>
+            <li><a href="../endofyear.html">End of Year CD</a></li>
+            <li><a href="../artist-profile.html">Artist Profile</a></li>
+            <li><a href="../umbrella-artist.html">Umbrella Artists</a></li>
+
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle active" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="../games.html" class="active">Games</a></li>
+                <li><a href="../randomiser.html">Randomiser</a></li>
+                <li><a href="../login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="guess-year-page">
+      <section class="guess-year-hero">
+        <h1>Guess the Year</h1>
+        <p>Guess the release year of the album. You get 3 wrong answers.</p>
+      </section>
+
+      <section class="guess-year-card">
+        <div class="game-top-row">
+          <div class="stat-box">
+            <span>Available points</span>
+            <strong id="pointsDisplay">4</strong>
+          </div>
+
+          <label class="hard-toggle">
+            <input id="hardModeToggle" type="checkbox" />
+            <span>Hard mode</span>
+          </label>
+        </div>
+
+        <div class="album-prompt">
+          <span>Album</span>
+          <h2 id="albumTitle">Loading...</h2>
+          <p id="artistName"></p>
+        </div>
+
+        <div class="guess-panel">
+          <label for="yearGuess">Your year guess</label>
+
+          <div class="guess-row">
+            <input
+              id="yearGuess"
+              type="number"
+              inputmode="numeric"
+              placeholder="e.g. 1997"
+            />
+
+            <button id="submitGuessButton" type="button">
+              Guess
+            </button>
+          </div>
+        </div>
+
+        <div id="directionHint" class="direction-hint"></div>
+
+        <div class="wrong-tracker" aria-label="Wrong guesses">
+          <span id="wrongOne">×</span>
+          <span id="wrongTwo">×</span>
+          <span id="wrongThree">×</span>
+        </div>
+
+        <p id="resultMessage" class="result-message"></p>
+
+        <div class="game-actions">
+          <button id="statsButton" type="button">Stats</button>
+          <button id="newRoundButton" type="button">New album</button>
+        </div>
+      </section>
+
+      <div id="resultModal" class="result-modal hidden">
+        <div class="result-modal-card">
+          <h2 id="modalTitle"></h2>
+          <div id="modalMessage"></div>
+          <button id="modalButton" type="button">Play again</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../subpage-header.js"></script>
+  <script type="module" src="guess-year.js"></script>
+</body>
+</html>

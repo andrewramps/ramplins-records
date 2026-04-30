@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Artist Stats | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="artist-stats.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box">Ramplins'<br />Records</a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html"class="active">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="artist-stats-page">
+      <section class="artist-stats-hero">
+        <p class="eyebrow">Artist Analytics</p>
+        <h1>Artist Stats</h1>
+        <p>Search an artist to see catalogue, genre, decade and rating statistics.</p>
+
+        <div class="artist-search-wrap">
+          <input id="artistSearchInput" type="text" placeholder="Search artist..." autocomplete="off" />
+          <div id="artistSuggestions" class="artist-suggestions"></div>
+        </div>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        <h2>Search for an artist</h2>
+        <p>Select an artist above to generate their full stats profile.</p>
+      </section>
+
+      <section id="artistStatsContent" class="artist-stats-content hidden">
+
+        <section class="artist-profile-card">
+          <div>
+            <p class="eyebrow">Artist Profile</p>
+            <h2 id="artistName">Artist Name</h2>
+            <p id="artistSummary">Summary appears here.</p>
+          </div>
+
+          <div class="hero-rating-box">
+            <span>Average Rating</span>
+            <strong id="heroAverageRating">—</strong>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="keyStatsGrid"></section>
+
+        <section class="stats-section">
+          <div class="section-heading">
+            <h2>Rating Summary</h2>
+            <p>Only albums you have actually rated are shown here.</p>
+          </div>
+
+          <div class="rating-layout">
+            <div class="rating-card">
+              <h3>Highest Rated Album</h3>
+              <p id="highestRatedAlbum">—</p>
+            </div>
+
+            <div class="rating-card">
+              <h3>Lowest Rated Album</h3>
+              <p id="lowestRatedAlbum">—</p>
+            </div>
+
+            <div class="rating-card">
+              <h3>Rating Distribution</h3>
+              <div id="ratingDistribution" class="mini-list"></div>
+            </div>
+          </div>
+
+          <div class="five-star-box">
+            <h3>Albums Rated 5/5</h3>
+            <div id="fiveStarAlbums" class="pill-list"></div>
+          </div>
+        </section>
+
+        <section class="stats-section">
+          <div class="section-heading">
+            <h2>Timeline</h2>
+            <p>How this artist appears across decades.</p>
+          </div>
+
+          <div class="decade-donut-card">
+            <h3>Albums by Decade</h3>
+            <div id="decadeDonutGrid" class="decade-donut-grid"></div>
+
+            <div class="decade-summary-row">
+              <div>
+                <span>Total albums</span>
+                <strong id="decadeTotalAlbums">0</strong>
+              </div>
+
+              <div>
+                <span>Active span</span>
+                <strong id="decadeActiveSpan">—</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-section">
+          <div class="section-heading">
+            <h2>Genre Breakdown</h2>
+            <p>Primary genre, genre spread and artist style profile.</p>
+          </div>
+
+          <div class="genre-chart-layout">
+            <div class="genre-key-card">
+              <h3>Genre Distribution</h3>
+              <div id="genreKeyList" class="genre-key-list"></div>
+            </div>
+
+            <div class="genre-pie-card">
+              <h3>Genre Summary</h3>
+              <canvas id="genrePieChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="umbrellaSection" class="stats-section hidden">
+          <div class="section-heading">
+            <h2>Umbrella Stats</h2>
+            <p>How this artist fits inside their wider umbrella grouping.</p>
+          </div>
+
+          <div id="umbrellaStatsGrid" class="stats-grid"></div>
+        </section>
+
+        <section class="stats-section">
+          <div class="section-heading">
+            <h2>Full Album List</h2>
+            <p>All albums used to generate this artist profile.</p>
+          </div>
+
+          <div class="album-table-wrap">
+            <table class="album-table">
+              <thead>
+                <tr>
+                  <th>Album</th>
+                  <th>Year</th>
+                  <th>Genres</th>
+                  <th>Rating</th>
+                </tr>
+              </thead>
+              <tbody id="albumTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </section>
+    </main>
+  </div>
+<script type="module" src="subpage-header.js"></script>
+  <script type="module" src="artist-stats.js"></script>
+</body>
+</html>

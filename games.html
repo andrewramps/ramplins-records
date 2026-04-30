@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games | Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="games.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html" class="active">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="games-page">
+      <section class="games-hero">
+        <p class="games-eyebrow">Collection Challenges</p>
+        <h1>Games</h1>
+        <p>
+          Play games using your music database. Rank albums, test your knowledge,
+          and rediscover records from your collection.
+        </p>
+      </section>
+
+      <section class="games-grid" aria-label="Music database games">
+        <article class="game-card is-available">
+
+
+          <div>
+            <h2>Ranking Game</h2>
+            <p>
+              Rank albums, artists, umbrella artists, and End of Year CDs into custom Top 20 lists.
+            </p>
+          </div>
+
+          <a class="game-link" href="games/ranking-game.html">Play now →</a>
+        </article>
+
+        <article class="game-card is-available">
+
+          <div>
+            <h2>Saved Rankings</h2>
+            <p>
+              View, load, delete, and compare your saved rankings.
+            </p>
+          </div>
+
+          <a class="game-link" href="games/saved.html">Open saved rankings →</a>
+        </article>
+
+<article class="game-card is-available">
+
+
+  <div>
+    <h2>Albumle</h2>
+    <p>
+      Guess the mystery album using clues for artist, year, genre, nationality, and umbrella artist.
+    </p>
+  </div>
+
+  <a class="game-link" href="games/albumle.html">Play now →</a>
+</article>
+
+        <article class="game-card is-available">
+
+
+  <div>
+    <h2>Guess the Year</h2>
+    <p>
+      Guess the release year of a random album, with normal and hard mode.
+    </p>
+  </div>
+
+  <a class="game-link" href="games/guess-year.html">Play now →</a>
+</article>
+
+        <article class="game-card">
+
+
+          <div>
+            <h2>Earlier or Later</h2>
+            <p>
+              Guess whether the next album released earlier or later.
+            </p>
+          </div>
+
+          <a class="game=link" href="games/higher-lower.html">Play now →</a>
+        </article>
+
+        <article class="game-card">
+
+
+          <div>
+            <h2>Monthly Bingo</h2>
+            <p>
+              Generate a monthly listening bingo card from your albums, genres, artists, and challenges.
+            </p>
+          </div>
+
+          <a class="game=link" href="games/monthly-bingo.html">Play now →</a>
+        </article>
+
+        <article class="game-card is-available">
+
+
+  <div>
+    <h2>Perfect Trio</h2>
+    <p>
+      Solve a playlist puzzle by satisfying all criteria with up to three albums.
+    </p>
+  </div>
+
+  <a class="game-link" href="games/perfect-trio.html">Play now →</a>
+</article>
+
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>

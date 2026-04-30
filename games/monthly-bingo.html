@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Monthly Bingo | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="../subpage-header.css" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="monthly-bingo.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="../index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../albums.html">Albums</a></li>
+            <li><a href="../stats.html">Stats</a></li>
+            <li><a href="../endofyear.html">End of Year CD</a></li>
+            <li><a href="../artist-profile.html">Artist Profile</a></li>
+            <li><a href="../umbrella-artist.html">Umbrella Artists</a></li>
+
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle active" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="../games.html" class="active">Games</a></li>
+                <li><a href="../randomiser.html">Randomiser</a></li>
+                <li><a href="../login.html">Login</a></li>
+              </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="bingo-page">
+      <section class="bingo-hero">
+        <h1>Monthly Bingo</h1>
+        <p>
+          Generate a 5×5 listening bingo board from your music database. Complete squares manually now,
+          and later this can auto-complete from Now Listening.
+        </p>
+      </section>
+
+      <section class="bingo-controls">
+        <div class="stat-box">
+          <span>Board</span>
+          <strong id="boardLabel">None</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Completed</span>
+          <strong id="completedCount">0/25</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Status</span>
+          <strong id="boardStatus">—</strong>
+        </div>
+      </section>
+
+      <section class="bingo-actions">
+        <button id="generateMonthlyButton" type="button">Generate monthly board</button>
+        <button id="generateRandomButton" type="button">Generate random board</button>
+        <button id="archiveButton" type="button">Archive</button>
+        <button id="failBoardButton" type="button">Mark failed</button>
+      </section>
+
+      <section id="bingoGrid" class="bingo-grid"></section>
+
+      <p id="bingoMessage" class="bingo-message"></p>
+
+      <section id="archivePanel" class="archive-panel hidden">
+        <div class="archive-header">
+          <h2>Previous Boards</h2>
+          <button id="closeArchiveButton" type="button">Close</button>
+        </div>
+
+        <div id="archiveList" class="archive-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../subpage-header.js"></script>
+  <script type="module" src="monthly-bingo.js"></script>
+</body>
+</html>

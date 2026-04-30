@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramplins' Records</title>
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="umbrella-artist.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html">Stats</a></li>
+            <li><a href="endofyear.html" >End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html"class="active">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+        </div>
+    </header>
+
+<main class="umbrella-page">
+      <section class="umbrella-hero">
+        <div class="umbrella-hero-copy">
+          <p class="umbrella-eyebrow">Umbrella Artists</p>
+          <h1>Browse your umbrella groupings</h1>
+          <p class="umbrella-hero-text">
+            View every umbrella artist in your collection, add new ones, and see all linked artists and albums in one place.
+          </p>
+        </div>
+      </section>
+
+      <section class="umbrella-layout">
+        <aside class="umbrella-sidebar">
+          <div class="umbrella-sidebar-head">
+            <div>
+              <h2>Umbrella List</h2>
+              <p>From your albums and saved umbrella entries.</p>
+            </div>
+            <button id="openAddUmbrellaBtn" class="umbrella-add-btn" type="button">+ Add</button>
+          </div>
+
+          <div class="umbrella-search-wrap">
+            <input
+              type="text"
+              id="umbrellaSearchInput"
+              class="umbrella-search-input"
+              placeholder="Search umbrella artists..."
+            />
+          </div>
+
+          <div id="umbrellaList" class="umbrella-list">
+            <div class="umbrella-empty">Loading umbrella artists...</div>
+          </div>
+        </aside>
+
+        <section class="umbrella-detail-card">
+          <div id="umbrellaDetailEmpty" class="umbrella-detail-empty">
+            <h2>Select an umbrella artist</h2>
+            <p>Choose one from the list to see all linked artists and albums.</p>
+          </div>
+
+          <div id="umbrellaDetailContent" class="umbrella-detail-content hidden">
+            <div class="umbrella-detail-head">
+  <div>
+    <p class="umbrella-detail-kicker">Selected umbrella</p>
+    <h2 id="selectedUmbrellaName">—</h2>
+  </div>
+
+  <div class="umbrella-detail-actions">
+    <button id="editUmbrellaBtn" class="umbrella-cancel-btn" type="button">
+      Edit
+    </button>
+    <button id="deleteUmbrellaBtn" class="umbrella-delete-btn" type="button">
+      Remove
+    </button>
+  </div>
+</div>
+
+            <div class="umbrella-summary-grid">
+              <article class="umbrella-summary-card">
+                <span class="umbrella-summary-label">Artists</span>
+                <span class="umbrella-summary-value" id="selectedUmbrellaArtistCount">0</span>
+              </article>
+
+              <article class="umbrella-summary-card">
+                <span class="umbrella-summary-label">Albums</span>
+                <span class="umbrella-summary-value" id="selectedUmbrellaAlbumCount">0</span>
+              </article>
+            </div>
+
+            <div class="umbrella-detail-grid">
+              <article class="umbrella-panel">
+                <div class="umbrella-panel-head">
+                  <h3>Artists in this umbrella</h3>
+                </div>
+                <div id="umbrellaArtistsList" class="umbrella-chip-list"></div>
+              </article>
+
+              <article class="umbrella-panel">
+                <div class="umbrella-panel-head">
+                  <h3>Albums in this umbrella</h3>
+                </div>
+                <div id="umbrellaAlbumsList" class="umbrella-album-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="addUmbrellaModal" class="umbrella-modal hidden">
+  <div class="umbrella-modal-content umbrella-modal-content-large">
+    <button id="closeAddUmbrellaBtn" class="umbrella-modal-close" type="button" aria-label="Close">
+      &times;
+    </button>
+
+    <h2 id="umbrellaModalTitle">Add Umbrella Artist</h2>
+
+    <form id="addUmbrellaForm" class="umbrella-form">
+      <label for="umbrellaNameInput">Umbrella name</label>
+      <input
+        type="text"
+        id="umbrellaNameInput"
+        name="umbrellaNameInput"
+        placeholder="Enter umbrella artist name"
+        required
+      />
+
+      <label for="umbrellaAlbumSearchInput">Search artist or album</label>
+      <input
+        type="text"
+        id="umbrellaAlbumSearchInput"
+        name="umbrellaAlbumSearchInput"
+        placeholder="Type an artist or album name"
+      />
+
+      <div class="umbrella-picker-toolbar">
+        <label class="umbrella-tick-all">
+          <input type="checkbox" id="tickAllUmbrellaAlbums" />
+          <span>Tick all visible</span>
+        </label>
+        <span id="umbrellaSelectedCount" class="umbrella-selected-count">0 selected</span>
+      </div>
+
+      <div id="umbrellaAlbumPickerList" class="umbrella-album-picker-list">
+        <div class="umbrella-empty">Search for an artist or album to begin.</div>
+      </div>
+
+      <div class="umbrella-form-actions">
+        <button type="submit" id="umbrellaSaveBtn" class="umbrella-save-btn">Save</button>
+        <button type="button" id="cancelAddUmbrellaBtn" class="umbrella-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="subpage-header.js"></script>
+  <script type="module" src="umbrella-artist.js"></script>
+</body>
+</html>

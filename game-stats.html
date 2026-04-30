@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Game Stats | Ramplins' Records</title>
+
+  <link rel="stylesheet" href="subpage-header.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="game-stats.css" />
+</head>
+
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="back-button" type="button" onclick="history.back()">
+  ← Back
+</button>
+        <div class="brand-wrap">
+          <a href="index.html" class="logo-box" aria-label="Ramplins' Records home">
+            <span>Ramplins'<br />Records</span>
+          </a>
+          <p class="tagline">The Ultimate Music Database</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="stats.html" class="active">Stats</a></li>
+            <li><a href="endofyear.html">End of Year CD</a></li>
+            <li><a href="artist-profile.html">Artist Profile</a></li>
+            <li><a href="umbrella-artist.html">Umbrella Artists</a></li>
+            <li class="nav-item dropdown">
+              <button class="dropdown-toggle" type="button" aria-expanded="false">
+                More ▾
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="games.html">Games</a></li>
+                <li><a href="randomiser.html">Randomiser</a></li>
+                <li><a href="login.html">Login</a></li>
+              </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="game-stats-page">
+      <section class="game-stats-hero">
+        <p class="eyebrow">Live Game Data</p>
+        <h1>Game Stats</h1>
+        <p>
+          Track your saved performance across Albumle, Guess the Year, Higher or Lower,
+          Monthly Bingo, and Perfect Trio.
+        </p>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span>Total games played</span>
+          <strong id="totalGamesPlayed">0</strong>
+        </article>
+
+        <article class="summary-card">
+          <span>Total wins</span>
+          <strong id="totalWins">0</strong>
+        </article>
+
+        <article class="summary-card">
+          <span>Total points</span>
+          <strong id="totalPoints">0</strong>
+        </article>
+
+        <article class="summary-card">
+          <span>Best game</span>
+          <strong id="bestGame">—</strong>
+        </article>
+      </section>
+
+      <section class="game-card-grid">
+        <article class="game-stat-card">
+          <div class="game-stat-header">
+            <h2>Albumle</h2>
+            <span id="albumleStatus">Loading</span>
+          </div>
+
+          <div class="stat-row">
+            <span>Played</span>
+            <strong id="albumlePlayed">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Wins</span>
+            <strong id="albumleWins">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Win rate</span>
+            <strong id="albumleWinRate">0%</strong>
+          </div>
+          <div class="stat-row">
+  <span>Max streak</span>
+  <strong id="albumleMaxStreak">0</strong>
+</div>
+          <div class="stat-row">
+            <span>Total points</span>
+            <strong id="albumlePoints">0</strong>
+          </div>
+
+          <div class="distribution-block">
+            <h3>Guess distribution</h3>
+            <div id="albumleDistribution" class="distribution-list"></div>
+          </div>
+        </article>
+
+        <article class="game-stat-card">
+          <div class="game-stat-header">
+            <h2>Guess the Year</h2>
+            <span id="guessYearStatus">Loading</span>
+          </div>
+
+          <div class="stat-row">
+            <span>Played</span>
+            <strong id="guessYearPlayed">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Wins</span>
+            <strong id="guessYearWins">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Win rate</span>
+            <strong id="guessYearWinRate">0%</strong>
+          </div>
+          <div class="stat-row">
+            <span>Hard mode wins</span>
+            <strong id="guessYearHardWins">0</strong>
+          </div>
+        </article>
+
+        <article class="game-stat-card">
+          <div class="game-stat-header">
+            <h2>Earlier or Later</h2>
+            <span id="earlierLaterStatus">Loading</span>
+          </div>
+
+          <div class="stat-row">
+            <span>Played</span>
+            <strong id="higherLowerPlayed">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Best score</span>
+            <strong id="higherLowerBestScore">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Average score</span>
+            <strong id="higherLowerAverageScore">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Total correct</span>
+            <strong id="higherLowerTotalCorrect">0</strong>
+          </div>
+        </article>
+
+        <article class="game-stat-card">
+          <div class="game-stat-header">
+            <h2>Monthly Bingo</h2>
+            <span id="bingoStatus">Loading</span>
+          </div>
+
+          <div class="stat-row">
+            <span>Boards created</span>
+            <strong id="bingoBoards">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Completed boards</span>
+            <strong id="bingoCompleted">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Failed boards</span>
+            <strong id="bingoFailed">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Bingos achieved</span>
+            <strong id="bingoAchieved">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Total squares completed</span>
+            <strong id="bingoSquares">0</strong>
+          </div>
+        </article>
+
+        <article class="game-stat-card game-stat-card-wide">
+          <div class="game-stat-header">
+            <h2>Perfect Trio</h2>
+            <span id="perfectTrioStatus">Loading</span>
+          </div>
+
+          <div class="mode-stats-grid">
+            <div>
+              <h3>Medium</h3>
+              <div class="stat-row">
+                <span>Played</span>
+                <strong id="trioMediumPlayed">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>Win rate</span>
+                <strong id="trioMediumWinRate">0%</strong>
+              </div>
+              <div class="stat-row">
+                <span>Points</span>
+                <strong id="trioMediumPoints">0</strong>
+              </div>
+            </div>
+
+            <div>
+              <h3>Hard</h3>
+              <div class="stat-row">
+                <span>Played</span>
+                <strong id="trioHardPlayed">0</strong>
+              </div>
+              <div class="stat-row">
+                <span>Win rate</span>
+                <strong id="trioHardWinRate">0%</strong>
+              </div>
+              <div class="stat-row">
+                <span>Points</span>
+                <strong id="trioHardPoints">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="distribution-block">
+            <h3>Album-use wins</h3>
+            <div id="trioAlbumDistribution" class="distribution-list"></div>
+          </div>
+        </article>
+      </section>
+
+      <p id="gameStatsMessage" class="game-stats-message"></p>
+    </main>
+  </div>
+
+  <script type="module" src="subpage-header.js"></script>
+  <script type="module" src="game-stats.js"></script>
+</body>
+</html>
