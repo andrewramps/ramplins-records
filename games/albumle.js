@@ -13,7 +13,7 @@ if (userError || !user) {
 
 const MAX_GUESSES = 7;
 const PLAYER_NAME = "paul";
-const ALBUMLE_START_DATE = "2026-04-28";
+const ALBUMLE_START_DATE = "2026-05-8";
 
 let albums = [];
 let mysteryAlbum = null;

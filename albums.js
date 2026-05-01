@@ -92,17 +92,17 @@ function buildUmbrellaLookup(rows) {
   const lookup = new Map();
 
   (rows || []).forEach((row) => {
-    const artistKey = normaliseArtistKey(row.artist);
+    const albumId = Number(row.album_id);
     const umbrellaName = normaliseText(row.umbrella_name);
 
-    if (!artistKey || !umbrellaName) return;
+    if (!Number.isFinite(albumId) || !umbrellaName) return;
 
-    if (!lookup.has(artistKey)) {
-      lookup.set(artistKey, []);
+    if (!lookup.has(albumId)) {
+      lookup.set(albumId, []);
     }
 
-    if (!lookup.get(artistKey).includes(umbrellaName)) {
-      lookup.get(artistKey).push(umbrellaName);
+    if (!lookup.get(albumId).includes(umbrellaName)) {
+      lookup.get(albumId).push(umbrellaName);
     }
   });
 
@@ -112,7 +112,7 @@ function buildUmbrellaLookup(rows) {
 async function fetchUmbrellas() {
   const { data, error } = await supabase
     .from("umbrella_artists")
-    .select("artist, umbrella_name")
+    .select("album_id, umbrella_name")
     .eq("user_id", user.id);
 
   if (error) {
@@ -521,13 +521,13 @@ async function fetchAlbums() {
       keepGoing = false;
     } else {
       const enrichedRows = data.map((row) => {
-        const artistKey = normaliseArtistKey(row.artist);
+  const albumId = Number(row.id);
 
-        return {
-          ...row,
-          umbrellas: umbrellaLookup.get(artistKey) || []
-        };
-      });
+  return {
+    ...row,
+    umbrellas: umbrellaLookup.get(albumId) || []
+  };
+});
 
       allRows = allRows.concat(enrichedRows);
 

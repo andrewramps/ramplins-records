@@ -474,13 +474,14 @@ async function saveUmbrellaAssignments() {
       return {
         umbrella_name: umbrellaName,
         artist: album?.artist || "",
-        album_id: albumId
+        album_id: albumId,
+        user_id: user.id
       };
     });
 
     const { error } = await supabase
       .from("umbrella_artists")
-      .upsert(rowsToInsert, { onConflict: "user_id,umbrella_name,album_id" });
+      .upsert(rowsToInsert, { onConflict: "artist,album_id,umbrella_name,user_id" });
 
     if (error) {
       console.error("Error saving umbrella assignments:", error);
@@ -531,13 +532,14 @@ async function saveUmbrellaAssignments() {
         return {
           umbrella_name: umbrellaName,
           artist: album?.artist || "",
-          album_id: albumId
+          album_id: albumId,
+          user_id: user.id
         };
       });
 
       const { error: addError } = await supabase
         .from("umbrella_artists")
-        .upsert(rowsToInsert, { onConflict: "user_id,umbrella_name,album_id" });
+        .upsert(rowsToInsert, { onConflict: "artist,album_id,umbrella_name,user_id" });
 
       if (addError) {
         console.error("Error adding new umbrella links:", addError);
