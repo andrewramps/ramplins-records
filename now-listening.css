@@ -662,3 +662,82 @@ body {
     height: 260px;
   }
 }
+/* =========================
+   MOBILE NOW LISTENING
+========================= */
+
+@media (max-width: 768px) {
+  .nl-page {
+    padding: 1rem 0.65rem 2rem;
+  }
+
+  .nl-hero {
+    padding: 1rem;
+    border-radius: 18px;
+    margin-bottom: 0.8rem;
+  }
+
+  .nl-hero h1 {
+    font-size: 1.75rem;
+    line-height: 1.05;
+  }
+
+  .nl-hero-text {
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  .nl-stats-grid,
+  .nl-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .nl-stat-card,
+  .nl-insight-card {
+    padding: 0.7rem;
+    border-radius: 16px;
+    min-height: auto;
+  }
+
+  .nl-stat-label,
+  .nl-insight-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .nl-stat-value,
+  .nl-insight-value {
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+
+  .nl-stat-answer,
+  .nl-insight-value-small {
+    font-size: 0.8rem;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .nl-stat-meta {
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+
+  .nl-panel-card,
+  .nl-table-card,
+  .nl-card {
+    padding: 0.85rem;
+    border-radius: 18px;
+  }
+
+  .nl-dashboard-grid,
+  .nl-lower-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+}

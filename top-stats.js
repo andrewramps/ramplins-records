@@ -472,7 +472,7 @@ function renderStats(stats) {
 
   renderTableRows("topArtistsBody", sortDesc(stats.artistRows, "total").slice(0, 10), (row, index) => `
     <tr>
-      <td>${index + 1}</td>
+      <td>${10 - index}</td>
       <td>${escapeHtml(row.name)}</td>
       <td>${escapeHtml(row.total)}</td>
       <td>${escapeHtml(formatYearsWithCounts(row.yearCounts))}</td>
@@ -481,7 +481,7 @@ function renderStats(stats) {
 
   renderTableRows("topUmbrellasBody", sortDesc(stats.umbrellaRows, "total").slice(0, 10), (row, index) => `
     <tr>
-      <td>${index + 1}</td>
+      <td>${10 - index}</td>
       <td>${escapeHtml(row.name)}</td>
       <td>${escapeHtml(row.total)}</td>
       <td>${escapeHtml(row.artists.join(", "))}</td>
@@ -490,7 +490,7 @@ function renderStats(stats) {
 
   renderTableRows("topGenresBody", sortDesc(stats.genreRows, "total").slice(0, 10), (row, index) => `
     <tr>
-      <td>${index + 1}</td>
+      <td>${10 - index}</td>
       <td>${escapeHtml(row.genre)}</td>
       <td>${escapeHtml(row.total)}</td>
       <td>${escapeHtml(row.artistCount)}</td>
@@ -499,7 +499,7 @@ function renderStats(stats) {
 
   renderTableRows("genrePairingsBody", sortDesc(stats.genrePairRows, "total").slice(0, 10), (row, index) => `
   <tr>
-    <td>${index + 1}</td>
+    <td>${10 - index}</td>
     <td>${escapeHtml(row.pairing)}</td>
     <td>${escapeHtml(row.total)}</td>
   </tr>
@@ -507,7 +507,7 @@ function renderStats(stats) {
 
   renderTableRows("topYearsBody", sortDesc(stats.yearRows, "total").slice(0, 10), (row, index) => `
   <tr>
-    <td>${index + 1}</td>
+    <td>${10 - index}</td>
     <td>${escapeHtml(row.year)}</td>
     <td>${escapeHtml(row.total)}</td>
   </tr>
@@ -515,7 +515,7 @@ function renderStats(stats) {
 
   renderTableRows("topDecadesBody", sortDesc(stats.decadeRows, "total").slice(0, 10), (row, index) => `
     <tr>
-      <td>${index + 1}</td>
+      <td>${10 - index}</td>
       <td>${escapeHtml(row.decade)}</td>
       <td>${escapeHtml(row.total)}</td>
       <td>${escapeHtml(row.topGenre)}</td>

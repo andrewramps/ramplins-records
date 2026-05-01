@@ -495,3 +495,89 @@
   padding-top: 1rem;
   border-top: 1px solid #e5ded1;
 }
+
+/* =========================
+   MOBILE UMBRELLA PAGE
+========================= */
+
+@media (max-width: 768px) {
+  .umbrella-hero {
+    padding: 1.25rem;
+    border-radius: 22px;
+  }
+
+  .umbrella-hero h1 {
+    font-size: clamp(1.8rem, 9vw, 2.5rem);
+  }
+
+  .umbrella-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .umbrella-sidebar,
+  .umbrella-detail-card {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  .umbrella-sidebar-head,
+  .umbrella-detail-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .umbrella-detail-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .umbrella-summary-grid,
+  .umbrella-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .umbrella-list-item {
+    padding: 0.85rem;
+  }
+
+  .umbrella-list-name {
+    font-size: 0.95rem;
+  }
+
+  .umbrella-list-meta {
+    font-size: 0.75rem;
+  }
+
+  .umbrella-chip-list {
+    gap: 0.45rem;
+  }
+
+  .umbrella-chip {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .umbrella-album-item,
+  .umbrella-picker-item {
+    padding: 0.8rem;
+    border-radius: 16px;
+  }
+
+  .umbrella-picker-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .umbrella-form-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+}

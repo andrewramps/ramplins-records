@@ -703,22 +703,6 @@ albumsGrid?.addEventListener("click", async (event) => {
     });
 
     label.textContent = `${selectedRating}/5`;
-
-    const ratingText = card.querySelector(".album-rating-text");
-
-    if (ratingText) {
-      ratingText.innerHTML = `<strong>Rating:</strong> ${selectedRating}/5`;
-    } else {
-      const albumMeta = card.querySelector(".album-meta");
-
-      if (albumMeta) {
-        albumMeta.insertAdjacentHTML(
-          "afterend",
-          `<p class="album-rating-text"><strong>Rating:</strong> ${selectedRating}/5</p>`
-        );
-      }
-    }
-
     return;
   }
 
