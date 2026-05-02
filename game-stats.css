@@ -227,3 +227,263 @@ body {
     grid-template-columns: 55px 1fr;
   }
 }
+/* GAME STATS MOBILE */
+
+@media (max-width: 520px) {
+  .game-stats-page {
+    width: min(100% - 16px, 1250px);
+    padding: 1.25rem 0 3rem;
+  }
+
+  .game-stats-hero {
+    margin-bottom: 1.25rem;
+  }
+
+  .game-stats-hero h1 {
+    font-size: 2.3rem;
+    line-height: 0.95;
+  }
+
+  .game-stats-hero p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .summary-card {
+    min-height: 105px;
+    padding: 0.9rem;
+    border-radius: 1rem;
+  }
+
+  .summary-card span {
+    font-size: 0.62rem;
+    letter-spacing: 0.07em;
+  }
+
+  .summary-card strong {
+    font-size: 1.55rem;
+  }
+
+  .game-card-grid,
+  .mode-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .game-stat-card {
+    padding: 1rem;
+    border-radius: 1.05rem;
+  }
+
+  .game-stat-header {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .game-stat-header h2 {
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+
+  .game-stat-header span {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .stat-row {
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+  }
+
+  .stat-row span {
+    font-size: 0.85rem;
+  }
+
+  .stat-row strong {
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  .distribution-row {
+    grid-template-columns: 48px 1fr;
+    gap: 0.5rem;
+  }
+
+  .distribution-row > span,
+  .distribution-fill {
+    font-size: 0.72rem;
+  }
+
+  .distribution-track,
+  .distribution-fill {
+    min-height: 24px;
+  }
+}
+
+/* END OF YEAR MOBILE */
+
+.eoy-year-select {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .eoy-page {
+    width: min(100% - 18px, var(--eoy-max-width));
+    padding: 1rem 0 7rem;
+  }
+
+  .eoy-main-layout,
+  .eoy-main-panel {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .eoy-section {
+    margin-bottom: 1.35rem;
+  }
+
+  .eoy-card,
+  .eoy-hero-copy {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+
+  .eoy-hero h1 {
+    font-size: 2rem;
+    line-height: 1.05;
+  }
+
+  .eoy-hero-text,
+  .eoy-card-head p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .eoy-card-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .eoy-year-list {
+    display: none;
+  }
+
+  .eoy-year-select {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--eoy-border);
+    border-radius: 16px;
+    background: #fffdf9;
+    color: var(--eoy-text);
+    font: inherit;
+    font-weight: 800;
+  }
+
+  .eoy-table-summary {
+    width: fit-content;
+    font-size: 0.78rem;
+  }
+
+  .eoy-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .eoy-table {
+    width: 680px;
+    min-width: 680px;
+    table-layout: fixed;
+  }
+
+  .eoy-table tbody {
+    display: block;
+    max-height: 430px;
+    overflow-y: auto;
+  }
+
+  .eoy-table thead,
+  .eoy-table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .eoy-table th,
+  .eoy-table td {
+    padding: 0.7rem 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .eoy-table th {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .eoy-table th:nth-child(1),
+  .eoy-table td:nth-child(1) {
+    width: 26%;
+  }
+
+  .eoy-table th:nth-child(2),
+  .eoy-table td:nth-child(2) {
+    width: 18%;
+  }
+
+  .eoy-table th:nth-child(3),
+  .eoy-table td:nth-child(3) {
+    width: 56%;
+  }
+
+  #umbrellaArtistsTable {
+    width: 860px;
+    min-width: 860px;
+  }
+
+  #umbrellaArtistsTable th:nth-child(1),
+  #umbrellaArtistsTable td:nth-child(1) {
+    width: 24%;
+  }
+
+  #umbrellaArtistsTable th:nth-child(2),
+  #umbrellaArtistsTable td:nth-child(2) {
+    width: 14%;
+  }
+
+  #umbrellaArtistsTable th:nth-child(3),
+  #umbrellaArtistsTable td:nth-child(3) {
+    width: 34%;
+  }
+
+  #umbrellaArtistsTable th:nth-child(4),
+  #umbrellaArtistsTable td:nth-child(4) {
+    width: 28%;
+  }
+
+  .add-eoy-fab,
+  .cd-umbrella-fab {
+    right: 14px;
+    left: auto;
+    z-index: 200;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .add-eoy-fab {
+    bottom: 82px;
+  }
+
+  .cd-umbrella-fab {
+    bottom: 24px;
+  }
+}

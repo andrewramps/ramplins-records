@@ -315,25 +315,168 @@
 
 @media (max-width: 640px) {
   .time-stats-page {
-    width: min(100% - 24px, 1280px);
-    padding: 1.5rem 0 3rem;
+    width: min(100% - 20px, 1280px);
+    padding: 1.25rem 0 3rem;
   }
 
   .time-hero {
-    padding: 1.4rem;
-    border-radius: 20px;
+    padding: 1.25rem;
+    border-radius: 18px;
+    margin-bottom: 1.25rem;
+  }
+
+  .time-hero h1 {
+    font-size: 2rem;
+    line-height: 1.05;
+  }
+
+  .time-hero p,
+  .section-heading p {
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
 
   .stats-grid,
   .fact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .table-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stat-tile,
+  .fact-card,
+  .stats-card {
+    border-radius: 18px;
+  }
+
+  .stat-tile,
+  .fact-card {
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  .stat-tile strong {
+    font-size: 1.65rem;
+  }
+
+  .fact-card strong {
+    font-size: 1rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.4rem;
   }
 
   .stats-card {
-    overflow-x: auto;
+    padding: 0.9rem;
+    overflow: visible;
   }
 
   .stats-card table {
-    min-width: 680px;
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .stats-card thead,
+  .stats-card tbody,
+  .stats-card tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .stats-card tbody {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .stats-card th,
+  .stats-card td {
+    padding: 0.7rem 0.55rem;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .stats-card th {
+    font-size: 0.68rem;
+  }
+
+  #allYearsBody {
+    display: block;
+    max-height: 520px;
+    overflow-y: auto;
+  }
+
+  #allYearsBody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+}
+
+@media (max-width: 430px) {
+  .time-stats-page {
+    width: min(100% - 16px, 1280px);
+  }
+
+  .time-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .stat-tile span,
+  .fact-card span {
+    font-size: 0.62rem;
+  }
+
+  .stat-tile strong {
+    font-size: 1.45rem;
+  }
+
+  .fact-card strong {
+    font-size: 0.95rem;
+  }
+
+  .stats-card th,
+  .stats-card td {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-card th,
+  .stats-card td {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .stats-card th:nth-child(1),
+  .stats-card td:nth-child(1) {
+    width: 16%;
+  }
+
+  .stats-card th:nth-child(2),
+  .stats-card td:nth-child(2) {
+    width: 22%;
+  }
+
+  .stats-card th:nth-child(3),
+  .stats-card td:nth-child(3) {
+    width: 22%;
+  }
+
+  .stats-card th:nth-child(4),
+  .stats-card td:nth-child(4) {
+    width: 40%;
+  }
+
+  .stats-card th {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 }

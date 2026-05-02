@@ -4,15 +4,25 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
    SUPABASE SETUP
 ========================= */
 const supabaseUrl = "https://kzcambbsdsfcmxsflqvr.supabase.co";
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInJlZiI6Imt6Y2FtYmJzZHNmY214c2ZscXZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzNTc1ODYsImV4cCI6MjA5MTkzMzU4Nn0.5mjWfO8nZ--Pov3b-mFux5uUhrXS66KrgIippPlYz0A";
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Y2FtYmJzZHNmY214c2ZscXZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzNTc1ODYsImV4cCI6MjA5MTkzMzU4Nn0.5mjWfO8nZ--Pov3b-mFux5uUhrXS66KrgIippPlYz0A";
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-const { data: { user }, error: userError } = await supabase.auth.getUser();
+const {
+  data: { session },
+  error: sessionError
+} = await supabase.auth.getSession();
 
-if (userError || !user) {
+if (sessionError) {
+  console.error("Session error:", sessionError);
+}
+
+if (!session?.user) {
   window.location.href = "../login.html";
 }
+
+const user = session.user;
+console.log("Logged in as:", user.id);
 
 /* =========================
    DOM
@@ -58,8 +68,6 @@ let removed = [];
 let rankLimit = 0;
 let draggedRankIndex = null;
 
-const LOCAL_STORAGE_KEY = `ramplins_saved_rankings_${user.id}`;
-
 /* =========================
    HELPERS
 ========================= */
@@ -95,19 +103,6 @@ function getNationality(album) {
 
 function getAlbumId(album) {
   return String(album.id);
-}
-
-function getSavedRankings() {
-  try {
-    return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY)) || [];
-  } catch (error) {
-    console.error("Could not parse saved rankings.", error);
-    return [];
-  }
-}
-
-function setSavedRankings(rankings) {
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(rankings));
 }
 
 function escapeHtml(text) {
@@ -516,7 +511,7 @@ function attachDragEvents() {
 /* =========================
    SAVE
 ========================= */
-function saveCurrentRanking() {
+async function saveCurrentRanking() {
   if (!currentPool.length) {
     saveMessage.textContent = "Load a pool before saving.";
     return;
@@ -532,18 +527,14 @@ function saveCurrentRanking() {
     return;
   }
 
-  const rankings = getSavedRankings();
-
   const payload = {
-    id: crypto.randomUUID(),
-    userId: user.id,
+    user_id: user.id,
     name: rankingNameInput.value.trim(),
     notes: rankingNotesInput.value.trim(),
-    savedAt: new Date().toLocaleString(),
     filters: currentFiltersObject(),
-    filtersLabel: currentFiltersLabel(),
-    poolSize: currentPool.length,
-    rankLimit,
+    filters_label: currentFiltersLabel(),
+    pool_size: currentPool.length,
+    rank_limit: rankLimit,
     ranked: ranked.map((album, index) => ({
       position: index + 1,
       albumId: getAlbumId(album),
@@ -552,16 +543,21 @@ function saveCurrentRanking() {
       year: getAlbumYear(album),
       genre: getAlbumGenre(album),
       nationality: getNationality(album)
-    })),
-    removed: removed.map((album) => ({
-      albumId: getAlbumId(album),
-      album: getAlbumTitle(album),
-      artist: getArtistName(album)
     }))
   };
 
-  rankings.push(payload);
-  setSavedRankings(rankings);
+  const { data, error } = await supabase
+    .from("saved_rankings")
+    .insert([payload])
+    .select();
+
+  if (error) {
+    console.error("Save ranking error:", error);
+    saveMessage.textContent = "Could not save ranking.";
+    return;
+  }
+
+  console.log("Saved ranking:", data);
 
   saveMessage.textContent = `Saved "${payload.name}".`;
   closeSavePanel();

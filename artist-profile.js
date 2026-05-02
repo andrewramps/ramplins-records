@@ -146,6 +146,37 @@ function renderMiniList(target, entries, emptyText) {
     .join("");
 }
 
+function renderRatingGraph(target, entries) {
+  if (!target) return;
+
+  if (!entries.length) {
+    target.innerHTML = `<p class="empty-mini">No ratings listed.</p>`;
+    return;
+  }
+
+  const ratingMap = Object.fromEntries(entries);
+  const orderedRatings = ["5/5", "4/5", "3/5", "2/5", "1/5", "0/5"];
+  const maxCount = Math.max(...entries.map(([, count]) => count), 1);
+
+  target.innerHTML = orderedRatings
+    .filter((rating) => ratingMap[rating] !== undefined)
+    .map((rating) => {
+      const count = ratingMap[rating];
+      const width = Math.max((count / maxCount) * 100, 4);
+
+      return `
+        <div class="rating-graph-row">
+          <span>${escapeHtml(rating)}</span>
+          <div class="rating-graph-track">
+            <div class="rating-graph-fill" style="width: ${width}%"></div>
+          </div>
+          <strong>${count}</strong>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 function renderUmbrellaStats(artistName, umbrellaNames, artistRows) {
   if (!umbrellaStatsList) return;
 
@@ -213,22 +244,22 @@ function renderHighlights(artistRows, years, ratings) {
 
   highlightList.innerHTML = `
     <div class="mini-list-row">
-      <span>Earliest album</span>
+      <span>Earliest album:</span>
       <strong>${earliest ? escapeHtml(earliest.album) : "—"}</strong>
     </div>
 
     <div class="mini-list-row">
-      <span>Latest album</span>
+      <span>Latest album:</span>
       <strong>${latest ? escapeHtml(latest.album) : "—"}</strong>
     </div>
 
     <div class="mini-list-row">
-      <span>Highest rated</span>
+      <span>Highest rated:</span>
       <strong>${highestRated ? `${escapeHtml(highestRated.album)} (${highestRated.rating}/5)` : "—"}</strong>
     </div>
 
     <div class="mini-list-row">
-      <span>Rated albums</span>
+      <span>Rated albums:</span>
       <strong>${ratings.length}/${artistRows.length}</strong>
     </div>
   `;
@@ -293,8 +324,7 @@ const decadeCounts = countValues(decades).sort((a, b) => {
   renderMiniList(topGenresList, countValues(genres).slice(0, 8), "No genres listed.");
   renderMiniList(decadeList, decadeCounts, "No decades listed.");
   renderMiniList(nationalityList, countValues(nationalities), "No nationalities listed.");
-  renderMiniList(ratingList, ratingCounts, "No ratings listed.");
-  renderUmbrellaStats(artistName, umbrellaNames, artistRows);
+renderRatingGraph(ratingList, ratingCounts);  renderUmbrellaStats(artistName, umbrellaNames, artistRows);
   renderHighlights(artistRows, years, ratings);
 
   artistAlbumsList.innerHTML = artistRows

@@ -203,7 +203,6 @@ function renderKeyStats(stats) {
 
   const cards = [
     ["Total Albums", stats.totalAlbums],
-    ["Unique Albums", stats.uniqueAlbums],
     ["First Year", stats.firstYear || "—"],
     ["Latest Year", stats.latestYear || "—"],
     ["Active Years", stats.activeYearsCount],
@@ -229,14 +228,22 @@ function renderRatingSection(stats) {
     ? stats.lowestRated.map(formatRatedAlbum).join(" · ")
     : "No rated albums";
 
-  ratingDistribution.innerHTML = "";
+  const maxRatingCount = Math.max(...Object.values(stats.ratingDistribution), 1);
 
-  [5, 4, 3, 2, 1].forEach((rating) => {
-    const row = document.createElement("div");
-    row.className = "mini-list-row";
-    row.innerHTML = `<span>${rating}/5</span><strong>${stats.ratingDistribution[rating] || 0}</strong>`;
-    ratingDistribution.appendChild(row);
-  });
+ratingDistribution.innerHTML = [5, 4, 3, 2, 1].map((rating) => {
+  const count = stats.ratingDistribution[rating] || 0;
+  const width = (count / maxRatingCount) * 100;
+
+  return `
+    <div class="rating-bar-row">
+      <span class="rating-bar-label">${rating}/5</span>
+      <div class="rating-bar-track">
+        <div class="rating-bar-fill" style="width: ${width}%"></div>
+      </div>
+      <strong>${count}</strong>
+    </div>
+  `;
+}).join("");
 
   fiveStarAlbums.innerHTML = "";
 

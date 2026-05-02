@@ -734,3 +734,231 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* END OF YEAR MOBILE */
+
+.eoy-year-select {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .eoy-page {
+    width: min(100% - 18px, var(--eoy-max-width));
+    padding: 1rem 0 10rem;
+  }
+
+  .eoy-main-layout,
+  .eoy-main-panel {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .eoy-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .eoy-card,
+  .eoy-hero-copy {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+
+  .eoy-card-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .eoy-year-list {
+    display: none;
+  }
+
+  .eoy-year-select {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--eoy-border);
+    border-radius: 16px;
+    background: #fffdf9;
+    color: var(--eoy-text);
+    font: inherit;
+    font-weight: 800;
+  }
+
+  .eoy-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 4px;
+  }
+
+  .eoy-table {
+  width: 120%;
+  min-width: 150px;
+  table-layout: fixed;
+}
+
+.eoy-table tbody {
+  display: block;
+  max-height: 850px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+  .eoy-table thead,
+  .eoy-table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .eoy-table th,
+  .eoy-table td {
+    padding: 0.7rem 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .eoy-table th {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .eoy-table th:nth-child(1),
+.eoy-table td:nth-child(1) {
+  width: 8%;
+}
+
+.eoy-table th:nth-child(2),
+.eoy-table td:nth-child(2) {
+  width: 30%;
+}
+
+.eoy-table th:nth-child(3),
+.eoy-table td:nth-child(3) {
+  width: 62%;
+}
+
+  #historyTableBody td:nth-child(1),
+  #recurringArtistsBody td:nth-child(1) {
+    width: 28%;
+  }
+
+  #historyTableBody td:nth-child(2),
+  #recurringArtistsBody td:nth-child(2) {
+    width: 20%;
+  }
+
+  #historyTableBody td:nth-child(3),
+  #recurringArtistsBody td:nth-child(3) {
+    width: 52%;
+  }
+
+  #umbrellaArtistsTable {
+    width: 980px;
+    min-width: 980px;
+  }
+
+  #umbrellaArtistsTable th:nth-child(1),
+  #umbrellaArtistsTable td:nth-child(1) {
+    width: 24%;
+  }
+
+  #umbrellaArtistsTable th:nth-child(2),
+  #umbrellaArtistsTable td:nth-child(2) {
+    width: 14%;
+  }
+
+  #umbrellaArtistsTable th:nth-child(3),
+  #umbrellaArtistsTable td:nth-child(3) {
+    width: 36%;
+  }
+
+  #umbrellaArtistsTable th:nth-child(4),
+  #umbrellaArtistsTable td:nth-child(4) {
+    width: 26%;
+  }
+
+  .add-eoy-fab,
+  .cd-umbrella-fab {
+    right: 12px;
+    left: auto;
+    z-index: 300;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.74rem;
+    border-radius: 999px;
+  }
+
+  .add-eoy-fab {
+    bottom: 112px;
+  }
+
+  .cd-umbrella-fab {
+    bottom: 62px;
+  }
+}
+@media (max-width: 640px) {
+  .add-eoy-fab,
+  .cd-umbrella-fab {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(92vw, 340px);
+    justify-content: center;
+    text-align: center;
+    z-index: 500;
+  }
+
+  .add-eoy-fab {
+    bottom: 72px;
+  }
+
+  .cd-umbrella-fab {
+    bottom: 18px;
+  }
+
+  .eoy-page {
+    padding-bottom: 9rem;
+  }
+}
+@media (max-width: 640px) {
+  .add-eoy-fab,
+  .cd-umbrella-fab {
+    position: static;
+    display: block;
+    width: min(92%, 360px);
+    margin: 1rem auto 0;
+    transform: none;
+    text-align: center;
+  }
+
+  .add-eoy-fab {
+    margin-top: 2rem;
+  }
+
+  .cd-umbrella-fab {
+    margin-bottom: 2rem;
+  }
+
+  .eoy-page {
+    padding-bottom: 2rem;
+  }
+}
+.eoy-mobile-actions {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.5rem auto 0;
+  width: min(92%, 360px);
+}
+
+@media (max-width: 640px) {
+  .add-eoy-fab,
+  .cd-umbrella-fab {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+}

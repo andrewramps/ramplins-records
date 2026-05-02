@@ -10,6 +10,7 @@ if (userError || !user) {
 }
 
 const yearList = document.getElementById("yearList");
+const yearSelect = document.getElementById("yearSelect");
 
 const recurringPanel = document.getElementById("recurringPanel");
 const recurringSummary = document.getElementById("recurringSummary");
@@ -195,6 +196,11 @@ function renderYearList() {
 
   if (!cds.length) {
     yearList.innerHTML = `<div class="eoy-year-empty">No years available.</div>`;
+
+    if (yearSelect) {
+      yearSelect.innerHTML = `<option value="">No years available</option>`;
+    }
+
     return;
   }
 
@@ -228,6 +234,18 @@ function renderYearList() {
 
   yearList.innerHTML = recurringButton + recurringUmbrellasButton + yearButtons;
 
+  if (yearSelect) {
+    yearSelect.innerHTML = `
+      <option value="recurring" ${currentView === "recurring" ? "selected" : ""}>Recurring Artists</option>
+      <option value="recurringUmbrellas" ${currentView === "recurringUmbrellas" ? "selected" : ""}>Recurring Umbrellas</option>
+      ${cds.map((cd, index) => `
+        <option value="year-${index}" ${currentView === "year" && index === currentCdIndex ? "selected" : ""}>
+          ${escapeHtml(cd.year)}
+        </option>
+      `).join("")}
+    `;
+  }
+
   yearList.querySelectorAll(".eoy-year-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const view = btn.dataset.view;
@@ -256,6 +274,34 @@ function renderYearList() {
     });
   });
 }
+
+yearSelect?.addEventListener("change", async () => {
+  const value = yearSelect.value;
+
+  if (value === "recurring") {
+    currentView = "recurring";
+    renderYearList();
+    renderRecurringView();
+    return;
+  }
+
+  if (value === "recurringUmbrellas") {
+    currentView = "recurringUmbrellas";
+    renderYearList();
+    renderRecurringUmbrellasView();
+    return;
+  }
+
+  if (value.startsWith("year-")) {
+    const index = Number(value.replace("year-", ""));
+    if (Number.isNaN(index)) return;
+
+    currentView = "year";
+    currentCdIndex = index;
+    renderYearList();
+    await renderSelectedYear();
+  }
+});
 
 function renderRecurringArtistsTable() {
   if (!recurringArtistsBody) return;

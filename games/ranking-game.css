@@ -958,3 +958,295 @@ body {
     justify-content: flex-start;
   }
 }
+/* =========================
+   MOBILE RANKING GAME TIDY-UP
+========================= */
+
+@media (max-width: 760px) {
+  .ranking-page {
+    padding: 0.75rem 0.65rem 2rem;
+  }
+
+  .ranking-hero {
+    padding: 1rem;
+    border-radius: 18px;
+    margin-bottom: 1rem;
+  }
+
+  .ranking-hero h1 {
+    font-size: 1.7rem;
+    line-height: 1.08;
+  }
+
+  .ranking-hero p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .ranking-setup {
+    padding: 1rem;
+    border-radius: 22px;
+    margin-bottom: 1rem;
+  }
+
+  .ranking-setup h2 {
+    font-size: 1.55rem;
+    line-height: 1.05;
+    margin-bottom: 0.35rem;
+  }
+
+  .ranking-setup > p {
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+    color: #3f352d;
+  }
+
+  /* FORCE FILTERS INTO 2 COLUMNS */
+  .ranking-filters,
+  .filters-grid,
+  .filter-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+    width: 100%;
+  }
+
+  .ranking-filters > *,
+  .filters-grid > *,
+  .filter-grid > *,
+  .filter-group {
+    min-width: 0;
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .ranking-filters label,
+  .filters-grid label,
+  .filter-grid label,
+  .filter-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+  }
+
+  .ranking-filters select,
+  .filters-grid select,
+  .filter-grid select,
+  .filter-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0.45rem 0.65rem;
+    border-radius: 13px;
+    font-size: 0.82rem;
+    background: #fffdfa;
+  }
+
+  .ranking-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.ranking-actions button {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 0.35rem;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+  .ranking-actions button:first-child {
+    background: #120d0d;
+    color: #fff7ed;
+  }
+
+  .ranking-status,
+  .ranking-message,
+  #ranking-status,
+  #rankingMessage {
+    margin-top: 1rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 13px;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    background: #fffdfa;
+    border: 1px solid #cdbba5;
+  }
+
+  .ranking-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .ranking-column {
+    padding: 0.65rem;
+    border-radius: 16px;
+    min-width: 0;
+  }
+
+  .ranking-column h2,
+  .ranking-column h3 {
+    font-size: 0.95rem;
+  }
+
+  .ranking-count,
+  .pool-count,
+  .top-count {
+    width: 34px;
+    height: 34px;
+    font-size: 0.78rem;
+  }
+
+  .album-card,
+  .pool-card,
+  .top-card {
+    padding: 0.65rem;
+    border-radius: 12px;
+  }
+
+  .album-card h3,
+  .pool-card h3,
+  .top-card h3 {
+    font-size: 0.82rem;
+    line-height: 1.15;
+  }
+
+  .album-card p,
+  .pool-card p,
+  .top-card p {
+    font-size: 0.72rem;
+    line-height: 1.32;
+  }
+
+  .album-card button,
+  .pool-card button,
+  .top-card button {
+    padding: 0.5rem 0.55rem;
+    border-radius: 10px;
+    font-size: 0.72rem;
+  }
+
+  .rank-badge,
+  .position-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 760px) {
+  .filters-actions {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.45rem !important;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .filters-actions button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px;
+    padding: 0.45rem 0.25rem;
+    border-radius: 12px;
+    font-size: 0.62rem;
+    font-weight: 900;
+    line-height: 1.05;
+    white-space: normal;
+  }
+
+  .filters-actions .primary-btn {
+    background: #120d0d;
+    color: #fff7ed;
+  }
+}
+@media (max-width: 760px) {
+  .save-panel {
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  .save-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .save-panel-top h2 {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+
+  .save-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .compact-save-grid {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .save-panel .field label {
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+
+  .save-panel input,
+  .save-panel textarea {
+    width: 100%;
+    border-radius: 14px;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+    background: #fffdfa;
+  }
+
+  .save-panel textarea {
+    min-height: 82px;
+    resize: vertical;
+  }
+
+  .compact-filters-preview {
+    margin-top: 1rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    background: #fffdfa;
+  }
+
+  .compact-save-actions {
+    margin-top: 0.9rem;
+    display: flex;
+  }
+
+  .compact-save-actions button {
+    min-width: 110px;
+    min-height: 42px;
+    border-radius: 13px;
+    font-size: 0.82rem;
+  }
+
+  .save-message:empty {
+    display: none;
+  }
+
+  .save-message {
+    margin-top: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 13px;
+    font-size: 0.82rem;
+  }
+}

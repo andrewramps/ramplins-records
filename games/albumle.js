@@ -13,7 +13,7 @@ if (userError || !user) {
 
 const MAX_GUESSES = 7;
 const PLAYER_NAME = "paul";
-const ALBUMLE_START_DATE = "2026-05-8";
+const ALBUMLE_START_DATE = "2026-05-08";
 
 let albums = [];
 let mysteryAlbum = null;
@@ -44,6 +44,8 @@ const helpButton = document.getElementById("helpButton");
 const helpPopup = document.getElementById("helpPopup");
 const statsButton = document.getElementById("statsButton");
 
+
+
 const scoreMap = {
   1: 20,
   2: 15,
@@ -57,14 +59,18 @@ const scoreMap = {
 setupPage();
 loadAlbums();
 
-albumSearch.addEventListener("input", handleSearch);
-resultClose.addEventListener("click", closeResultModal);
-resultX.addEventListener("click", closeResultModal);
+albumSearch?.addEventListener("input", handleSearch);
+resultClose?.addEventListener("click", closeResultModal);
+resultX?.addEventListener("click", closeResultModal);
 
-statsButton.addEventListener("click", async () => {
-  await showResultModal(null, null);
-});
-
+if (statsButton) {
+  statsButton.addEventListener("click", async () => {
+    console.log("Stats button clicked");
+    await showResultModal(null, null);
+  });
+} else {
+  console.error("statsButton not found. Check your HTML id='statsButton'.");
+}
 helpButton.addEventListener("click", (event) => {
   event.stopPropagation();
   helpPopup.classList.toggle("show");

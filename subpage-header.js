@@ -9,7 +9,9 @@ if (userError || !user) {
   window.location.href = "login.html";
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
+initHeader();
+
+async function initHeader() {
   const currentPage = document.body.dataset.page;
 
   if (currentPage) {
@@ -23,10 +25,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   createLevelBadge();
-  await loadLevelBadge();
   setupBingoPopup();
-});
-
+  await loadLevelBadge();
+}
 function createLevelBadge() {
   const headerInner = document.querySelector(".header-inner");
   if (!headerInner || document.getElementById("globalLevelBadge")) return;
@@ -55,6 +56,7 @@ function createLevelBadge() {
   `;
 
   headerInner.appendChild(badge);
+  console.log("Level badge created");
 }
 
 function setupBingoPopup() {

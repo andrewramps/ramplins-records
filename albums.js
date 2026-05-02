@@ -65,7 +65,9 @@ function toTitleCase(text) {
 
   return String(text)
     .toLowerCase()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    .replace(/(^|[\s([{"/-])([a-z])/g, (match, prefix, char) => {
+      return prefix + char.toUpperCase();
+    });
 }
 
 function toUpperCaseText(text) {
@@ -479,6 +481,50 @@ function closeAllMenus() {
 /* =========================
    ALBUM DATA
 ========================= */
+
+function numberToWords(num) {
+  const ones = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen"
+  ];
+
+  const tens = [
+    "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
+  ];
+
+  if (num < 20) return ones[num];
+
+  if (num < 100) {
+    return tens[Math.floor(num / 10)] + (num % 10 ? ` ${ones[num % 10]}` : "");
+  }
+
+  if (num < 1000) {
+    const hundred = Math.floor(num / 100);
+    const remainder = num % 100;
+
+    return `${ones[hundred]} hundred${remainder ? ` ${numberToWords(remainder)}` : ""}`;
+  }
+
+  if (num < 1000000) {
+    const thousand = Math.floor(num / 1000);
+    const remainder = num % 1000;
+
+    return `${numberToWords(thousand)} thousand${remainder ? ` ${numberToWords(remainder)}` : ""}`;
+  }
+
+  return String(num);
+}
+
+function getAlphabeticalSortKey(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/^\s*the\s+/i, "")
+    .replace(/\d+/g, (match) => numberToWords(Number(match)))
+    .replace(/[^a-z0-9]/g, "")
+    .trim();
+}
+
 async function fetchAlbums() {
   if (resultsCount) resultsCount.textContent = "Loading albums...";
 
@@ -496,7 +542,7 @@ async function fetchAlbums() {
       .from("albums")
       .select("*")
       .eq("user_id", user.id)
-      .order("id", { ascending: true })
+      .order("album", { ascending: true })
       .range(from, to);
 
     if (error) {
@@ -539,8 +585,13 @@ async function fetchAlbums() {
     }
   }
 
-  albums = allRows.map(normaliseAlbum);
-  updateAlbumsView();
+  albums = allRows
+  .map(normaliseAlbum)
+  .sort((a, b) =>
+    getAlphabeticalSortKey(a.album).localeCompare(getAlphabeticalSortKey(b.album))
+  );
+
+updateAlbumsView();
 }
 
 async function saveAlbumFromModal() {

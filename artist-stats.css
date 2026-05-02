@@ -583,3 +583,226 @@
   font-size: 1.35rem;
   color: #201711;
 }
+/* MOBILE CLEANUP */
+
+@media (max-width: 620px) {
+  .artist-stats-page {
+    width: min(100% - 18px, 1280px);
+    padding: 1.25rem 0 3rem;
+  }
+
+  .artist-stats-hero,
+  .artist-profile-card,
+  .empty-state,
+  .stats-section {
+    padding: 1.1rem;
+    border-radius: 18px;
+    margin-bottom: 1rem;
+  }
+
+  .artist-stats-hero h1,
+  .artist-profile-card h2 {
+    font-size: 1.8rem;
+    line-height: 1.05;
+  }
+
+  .artist-stats-hero p,
+  .artist-profile-card p,
+  .section-heading p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .artist-search-wrap {
+    margin-top: 1rem;
+  }
+
+  #artistSearchInput {
+    padding: 0.85rem 1rem;
+    border-radius: 15px;
+  }
+
+  .artist-profile-card {
+    gap: 1rem;
+  }
+
+  .hero-rating-box {
+    min-width: 0;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .hero-rating-box strong {
+    font-size: 1.6rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    min-height: 105px;
+    padding: 0.9rem;
+    border-radius: 17px;
+  }
+
+  .stat-card span {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .stat-card strong {
+    font-size: 1.35rem;
+  }
+
+  .rating-layout,
+  .two-column,
+  .genre-chart-layout {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .rating-card,
+  .genre-summary-card,
+  .chart-card,
+  .genre-key-card,
+  .genre-pie-card,
+  .decade-donut-card,
+  .five-star-box {
+    padding: 1rem;
+    border-radius: 17px;
+  }
+
+  .bar-row {
+    grid-template-columns: 80px 1fr 34px;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+  }
+
+  .pill {
+    font-size: 0.8rem;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .album-table {
+    min-width: 620px;
+  }
+
+  .album-table th,
+  .album-table td {
+    padding: 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .album-year-timeline {
+    max-height: 300px;
+  }
+
+  .album-year-item {
+    grid-template-columns: 58px 1fr;
+    gap: 0.6rem;
+    padding: 0.65rem;
+  }
+
+  .album-year {
+    font-size: 0.72rem;
+  }
+
+  .decade-donut-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .decade-donut {
+    width: 112px;
+    height: 112px;
+  }
+
+  .decade-donut-inner {
+    width: 68px;
+    height: 68px;
+  }
+
+  .decade-donut-inner strong {
+    font-size: 1.5rem;
+  }
+
+  .decade-donut-inner span {
+    font-size: 0.65rem;
+  }
+
+  .decade-donut-item h4 {
+    font-size: 1rem;
+  }
+
+  .decade-donut-item p {
+    font-size: 0.9rem;
+  }
+
+  .decade-summary-row {
+    gap: 1.2rem;
+  }
+}
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 24px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.rating-bar-label {
+  font-weight: 900;
+  color: #201711;
+}
+
+.rating-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #ead9c5;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #a2682a;
+}
+
+.rating-bar-row strong {
+  text-align: right;
+  font-weight: 900;
+}
+
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 24px;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.rating-bar-label {
+  font-weight: 900;
+  color: #201711;
+}
+
+.rating-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #ead9c5;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #a2682a;
+}
+
+.rating-bar-row strong {
+  text-align: right;
+  font-weight: 900;
+}

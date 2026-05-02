@@ -286,3 +286,226 @@ body {
 .umbrella-artist-tag:hover {
   background: #5b4538;
 }
+/* ARTIST PROFILE MOBILE */
+
+@media (max-width: 560px) {
+  .artist-profile-page {
+    width: min(100% - 16px, 1180px);
+    padding: 1.25rem 0 3rem;
+  }
+
+  .artist-profile-hero h1 {
+    font-size: 2.5rem;
+    line-height: 0.95;
+  }
+
+  .artist-profile-hero p {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .artist-search-card,
+  .artist-profile-panel {
+    padding: 1rem;
+    border-radius: 1.1rem;
+  }
+
+  .artist-profile-header {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+
+  .artist-profile-header h2 {
+    font-size: 2rem;
+  }
+
+  .artist-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .artist-stat-card {
+    padding: 0.85rem;
+    border-radius: 0.9rem;
+    min-height: 100px;
+  }
+
+  .artist-stat-card span {
+    font-size: 0.62rem;
+    letter-spacing: 0.07em;
+  }
+
+  .artist-stat-card strong {
+    font-size: 1.45rem;
+  }
+
+  .artist-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .artist-detail-card,
+  .artist-albums-card {
+    padding: 0.85rem;
+    border-radius: 1rem;
+  }
+
+  .artist-detail-card h3,
+  .artist-albums-card h3 {
+    font-size: 1rem;
+  }
+
+  .mini-list-row {
+    padding: 0.65rem;
+    font-size: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .artist-albums-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .artist-album-row {
+    padding: 0.75rem;
+    border-radius: 0.85rem;
+  }
+
+  .artist-album-row h4 {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  .artist-album-row p {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .umbrella-artist-tag,
+  .umbrella-artist-tags span {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.55rem;
+  }
+}
+@media (max-width: 560px) {
+  .artist-detail-card:has(h3) {
+    min-width: 0;
+  }
+
+  .artist-detail-card:nth-child(4),
+  .artist-detail-card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+/* Rating breakdown graph */
+
+.artist-detail-card .mini-list-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 28px;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.artist-detail-card .mini-list-row span:first-child {
+  font-weight: 900;
+}
+
+.artist-detail-card .mini-list-row strong {
+  text-align: right;
+}
+
+.artist-detail-card .mini-list-row::before {
+  content: "";
+  height: 10px;
+  border-radius: 999px;
+  background: #241d1a;
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--bar-width, 0%);
+}
+
+.artist-detail-card .mini-list-row span:first-child {
+  grid-column: 1;
+}
+
+.artist-detail-card .mini-list-row strong {
+  grid-column: 3;
+}
+.rating-graph-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 28px;
+  align-items: center;
+  gap: 0.55rem;
+  background: #fff;
+  border-radius: 0.8rem;
+  padding: 0.65rem;
+  font-weight: 900;
+}
+
+.rating-graph-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e6ded4;
+  overflow: hidden;
+}
+
+.rating-graph-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #241d1a;
+}
+
+.rating-graph-row strong {
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .artist-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artist-detail-card {
+    grid-column: 1 / -1;
+  }
+
+  .rating-graph-row {
+    grid-template-columns: 42px 1fr 28px;
+  }
+
+  #highlightList .mini-list-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  #highlightList .mini-list-row span {
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  #highlightList .mini-list-row strong {
+    min-width: 0;
+    text-align: left;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 560px) {
+  #umbrellaStatsList .mini-list-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  #umbrellaStatsList .mini-list-row span,
+  #umbrellaStatsList .mini-list-row strong {
+    min-width: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  #umbrellaStatsList .mini-list-row strong {
+    text-align: left;
+  }
+}

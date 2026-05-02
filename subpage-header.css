@@ -413,3 +413,190 @@
 .back-button:hover {
   background: #f3e4d2;
 }
+@media (max-width: 700px) {
+  .site-header {
+    padding: 0.7rem 0.8rem 0.8rem;
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "back brand level"
+      "nav nav nav";
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .back-button {
+    grid-area: back;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: #fffaf3;
+    border: 1px solid rgba(36, 29, 26, 0.16);
+    box-shadow: 0 6px 14px rgba(36, 29, 26, 0.12);
+  }
+
+  .brand-wrap {
+    grid-area: brand;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .logo-box {
+    width: 90px;
+    min-height: 46px;
+    padding: 0.4rem 0.5rem;
+    border-width: 3px;
+    flex: 0 0 auto;
+  }
+
+  .logo-box span {
+    font-size: 0.58rem;
+  }
+
+  .tagline {
+    max-width: 110px;
+    font-size: 0.58rem;
+    line-height: 1.1;
+    text-align: left;
+  }
+
+  #globalLevelBadge {
+    grid-area: level;
+    justify-self: end;
+    align-self: center;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  #globalLevelButton {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+  }
+
+  #globalLevelBadge span {
+    font-size: 0.38rem;
+  }
+
+  #globalLevelBadge strong {
+    font-size: 1.05rem;
+    line-height: 0.9;
+  }
+
+  #globalLevelBadge small {
+    font-size: 0.38rem;
+  }
+
+  .site-nav {
+    grid-area: nav;
+    width: 100%;
+  }
+
+  .nav-list {
+    justify-content: center;
+    gap: 0.65rem 0.85rem;
+    padding-top: 0.35rem;
+  }
+
+  .nav-list a,
+  .dropdown-toggle {
+    font-size: 0.72rem;
+  }
+}
+/* FINAL MOBILE HEADER OVERRIDE */
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 0.65rem 0.75rem 0.75rem !important;
+  }
+
+  .header-inner {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    grid-template-areas:
+      "back brand level"
+      "nav nav nav" !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    gap: 0.7rem !important;
+    text-align: initial !important;
+  }
+
+  .back-button {
+    grid-area: back !important;
+    align-self: center !important;
+    justify-self: start !important;
+
+    padding: 0.48rem 0.8rem !important;
+    font-size: 0.78rem !important;
+    border-radius: 999px !important;
+    background: #fffaf3 !important;
+    border: 1px solid rgba(36, 29, 26, 0.14) !important;
+    box-shadow: 0 8px 18px rgba(36, 29, 26, 0.12) !important;
+  }
+
+  .brand-wrap {
+    grid-area: brand !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.55rem !important;
+    min-width: 0 !important;
+  }
+
+.logo-box {
+  width: 100px !important;
+  min-height: 50px !important;
+}
+
+.logo-box span {
+  font-size: 0.66rem !important;
+}
+
+  .tagline {
+    max-width: 105px !important;
+    font-size: 0.55rem !important;
+    line-height: 1.08 !important;
+    text-align: left !important;
+  }
+
+  #globalLevelBadge {
+    grid-area: level !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+  }
+
+  #globalLevelButton {
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+  }
+
+  .site-nav {
+    grid-area: nav !important;
+    width: 100% !important;
+    margin-top: 0.25rem !important;
+  }
+
+  .nav-list {
+    justify-content: center !important;
+    gap: 0.6rem 0.85rem !important;
+    padding: 0 !important;
+  }
+
+  .nav-list a,
+  .dropdown-toggle {
+    font-size: 0.7rem !important;
+  }
+}

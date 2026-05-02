@@ -581,3 +581,147 @@
     gap: 0.6rem;
   }
 }
+/* UMBRELLA ARTISTS MOBILE FINAL */
+
+@media (max-width: 640px) {
+  .umbrella-page {
+    width: min(100% - 16px, 1320px);
+    padding: 1rem 0 3rem;
+  }
+
+  .umbrella-hero {
+    padding: 1rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .umbrella-hero h1 {
+    font-size: 2rem;
+    line-height: 1.05;
+  }
+
+  .umbrella-hero-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .umbrella-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .umbrella-sidebar,
+  .umbrella-detail-card {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+
+  .umbrella-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 520px;
+    overflow-y: auto;
+    gap: 0.7rem;
+  }
+
+  .umbrella-list-item {
+    min-height: 92px;
+    padding: 0.8rem;
+    border-radius: 15px;
+  }
+
+  .umbrella-list-name {
+    font-size: 0.82rem;
+    line-height: 1.25;
+  }
+
+  .umbrella-list-meta {
+    font-size: 0.72rem;
+  }
+
+  .umbrella-add-btn {
+    width: 100%;
+    padding: 0.8rem 1rem;
+  }
+
+  .umbrella-detail-head {
+    gap: 0.8rem;
+  }
+
+  .umbrella-detail-head h2 {
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+
+  .umbrella-detail-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .umbrella-delete-btn,
+  .umbrella-cancel-btn,
+  .umbrella-save-btn {
+    width: 100%;
+  }
+
+  .umbrella-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .umbrella-summary-card {
+    padding: 0.85rem;
+    border-radius: 16px;
+    min-height: 95px;
+  }
+
+  .umbrella-summary-label {
+    font-size: 0.68rem;
+  }
+
+  .umbrella-summary-value {
+    font-size: 1.55rem;
+  }
+
+  .umbrella-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .umbrella-panel {
+    padding: 0.9rem;
+    border-radius: 17px;
+  }
+
+  .umbrella-chip {
+    font-size: 0.74rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .umbrella-album-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .umbrella-album-item {
+    padding: 0.8rem;
+    border-radius: 15px;
+  }
+
+  .umbrella-album-title {
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .umbrella-album-meta {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 640px) {
+  .umbrella-hero {
+    width: calc(100% - 20px);
+    margin: 0 auto 1rem;
+  }
+}

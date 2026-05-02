@@ -464,3 +464,146 @@ tbody tr:hover {
 #umbrellaHighlights .mini-stat {
   min-height: 82px;
 }
+/* EOY STATS MOBILE FIX */
+
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .eoy-stats-page {
+    width: min(100% - 16px, 1280px);
+    padding: 1.25rem 0 3rem;
+  }
+
+  .stats-grid,
+  .fact-grid,
+  #artistHighlights,
+  #umbrellaHighlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .table-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-card {
+    max-width: 100%;
+    padding: 0.9rem;
+    border-radius: 18px;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+  }
+
+  .stats-card h3 {
+    font-size: 1rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .stats-card table {
+    width: 700px !important;
+    min-width: 700px !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  .stats-card table thead,
+  .stats-card table tbody,
+  .stats-card table tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .stats-card table tbody {
+    display: block;
+    max-height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .stats-card th,
+  .stats-card td {
+    padding: 0.65rem 0.55rem;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .stats-card th {
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Recurring artists / umbrellas tables */
+  .stats-card table th:nth-child(1),
+  .stats-card table td:nth-child(1) {
+    width: 34% !important;
+  }
+
+  .stats-card table th:nth-child(2),
+  .stats-card table td:nth-child(2) {
+    width: 48% !important;
+  }
+
+  .stats-card table th:nth-child(3),
+  .stats-card table td:nth-child(3) {
+    width: 18% !important;
+    display: table-cell !important;
+    text-align: right;
+  }
+
+  /* Top artists table */
+  #topArtistsBody,
+  #topArtistsBody tr {
+    width: 100%;
+  }
+
+  #topArtistsBody td:nth-child(1),
+  .top-artists-card th:nth-child(1) {
+    width: 10% !important;
+  }
+
+  #topArtistsBody td:nth-child(2),
+  .top-artists-card th:nth-child(2) {
+    width: 28% !important;
+  }
+
+  #topArtistsBody td:nth-child(3),
+  .top-artists-card th:nth-child(3) {
+    width: 16% !important;
+  }
+
+  #topArtistsBody td:nth-child(4),
+  .top-artists-card th:nth-child(4) {
+    width: 46% !important;
+  }
+
+  /* Top umbrellas table */
+  #topUmbrellasBody td:nth-child(1),
+  #topUmbrellasBody.closest-table th:nth-child(1) {
+    width: 28% !important;
+  }
+
+  #topUmbrellasBody td:nth-child(2) {
+    width: 16% !important;
+  }
+
+  #topUmbrellasBody td:nth-child(3) {
+    width: 38% !important;
+  }
+
+  #topUmbrellasBody td:nth-child(4) {
+    width: 18% !important;
+  }
+
+  .mini-stat {
+    padding: 0.85rem;
+    border-radius: 16px;
+  }
+}

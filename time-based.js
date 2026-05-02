@@ -582,24 +582,24 @@ function calculateStats() {
 function renderStats(stats) {
   renderOverviewCards(stats);
   renderFacts(stats);
+  
+renderTableRows("topYearsBody", sortDesc(stats.yearRows, "total").slice(0, 10).reverse(), (row, index) => `
+  <tr>
+    <td>${10 - index}</td>
+    <td>${escapeHtml(row.year)}</td>
+    <td>${escapeHtml(row.total)}</td>
+    <td>${escapeHtml(`${row.topGenre} (${row.topGenreCount})`)}</td>
+  </tr>
+`);
 
-  renderTableRows("topYearsBody", sortDesc(stats.yearRows, "total").slice(0, 10), (row, index) => `
-    <tr>
-      <td>${10 - index}</td>
-      <td>${escapeHtml(row.year)}</td>
-      <td>${escapeHtml(row.total)}</td>
-      <td>${escapeHtml(`${row.topGenre} (${row.topGenreCount})`)}</td>
-    </tr>
-  `);
-
-  renderTableRows("diverseYearsBody", sortDesc(stats.yearRows, "genreCount").slice(0, 10), (row, index) => `
-    <tr>
-      <td>${10 - index}</td>
-      <td>${escapeHtml(row.year)}</td>
-      <td>${escapeHtml(row.genreCount)}</td>
-      <td>${escapeHtml(row.artistCount)}</td>
-    </tr>
-  `);
+renderTableRows("diverseYearsBody", sortDesc(stats.yearRows, "genreCount").slice(0, 10).reverse(), (row, index) => `
+  <tr>
+    <td>${10 - index}</td>
+    <td>${escapeHtml(row.year)}</td>
+    <td>${escapeHtml(row.genreCount)}</td>
+    <td>${escapeHtml(row.artistCount)}</td>
+  </tr>
+`);
 
   renderTableRows("allYearsBody", [...stats.yearRows].sort((a, b) => a.year - b.year), (row) => `
     <tr>

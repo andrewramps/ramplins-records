@@ -66,9 +66,13 @@
               </div>
             </div>
 
-            <div class="eoy-year-list" id="yearList">
-              <div class="eoy-year-empty">Loading...</div>
-            </div>
+            <select class="eoy-year-select" id="yearSelect">
+  <option value="">Loading...</option>
+</select>
+
+<div class="eoy-year-list" id="yearList">
+  <div class="eoy-year-empty">Loading...</div>
+</div>
           </div>
         </aside>
 
@@ -190,12 +194,17 @@
           </div>
         </div>
       </section>
+      <div class="eoy-mobile-actions">
+  <button class="add-eoy-fab" id="openAddEoyBtn" type="button">
+    + End of Year CD
+  </button>
+
+  <button class="cd-umbrella-fab" id="openCdUmbrellaBtn" type="button">
+    + CD Umbrella
+  </button>
+</div>
     </main>
   </div>
-
-<button class="cd-umbrella-fab" id="openCdUmbrellaBtn" type="button">
-  + CD Umbrella
-</button>
 
 <div class="cd-umbrella-modal hidden" id="cdUmbrellaModal">
   <div class="cd-umbrella-modal-card">
@@ -233,10 +242,6 @@
     </form>
   </div>
 </div>
-
-<button class="add-eoy-fab" id="openAddEoyBtn" type="button">
-  + End of Year CD
-</button>
 
 <div class="add-eoy-modal hidden" id="addEoyModal">
   <div class="add-eoy-modal-card">
