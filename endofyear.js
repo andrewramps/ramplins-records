@@ -877,14 +877,17 @@ cdUmbrellaForm?.addEventListener("submit", async (event) => {
     return;
   }
 
-  const rowsToInsert = [...cdUmbrellaSelectedArtists].map((artist) => ({
-    umbrella_name: umbrellaName,
-    artist: artist.toUpperCase()
-  }));
+const rowsToInsert = [...cdUmbrellaSelectedArtists].map((artist) => ({
+  user_id: user.id,
+  umbrella_name: umbrellaName,
+  artist: artist.toUpperCase()
+}));
 
-  const { error } = await supabase
-    .from("cd_umbrella_artists")
-    .upsert(rowsToInsert, { onConflict: "umbrella_name,artist" });
+const { error } = await supabase
+  .from("cd_umbrella_artists")
+  .upsert(rowsToInsert, {
+    onConflict: "user_id,umbrella_name,artist"
+  });
 
   if (error) {
     console.error("Error saving CD umbrella artists:", error);
