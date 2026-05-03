@@ -405,23 +405,6 @@ if (nowListeningSearch && nowListeningResults && currentNowListening) {
   loadLatestNowListening();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const popup = document.getElementById("albumleHomePopup");
-  const closeButton = document.getElementById("closeAlbumleHomePopup");
-
-  const today = new Date().toISOString().slice(0, 10);
-  const dismissedKey = `albumle_popup_dismissed_${today}`;
-
-  if (!localStorage.getItem(dismissedKey)) {
-    popup?.classList.remove("hidden");
-  }
-
-  closeButton?.addEventListener("click", () => {
-    localStorage.setItem(dismissedKey, "true");
-    popup?.classList.add("hidden");
-  });
-});
-
 const PLAYER_NAME = "paul";
 
 async function showAlbumleHomePopupIfNeeded() {
@@ -434,6 +417,7 @@ async function showAlbumleHomePopupIfNeeded() {
   const dismissedKey = `albumle_popup_dismissed_${today}`;
 
   if (localStorage.getItem(dismissedKey)) {
+    popup.classList.add("hidden");
     return;
   }
 
@@ -455,6 +439,8 @@ async function showAlbumleHomePopupIfNeeded() {
 
   if (!completedToday) {
     popup.classList.remove("hidden");
+  } else {
+    popup.classList.add("hidden");
   }
 
   closeButton?.addEventListener("click", () => {
@@ -468,6 +454,5 @@ function getTodayKey() {
 
   return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 }
-document.addEventListener("DOMContentLoaded", async () => {
-  await showAlbumleHomePopupIfNeeded();
-});
+
+showAlbumleHomePopupIfNeeded();

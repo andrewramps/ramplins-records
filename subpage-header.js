@@ -37,23 +37,34 @@ function createLevelBadge() {
   badge.className = "global-level-badge";
 
   badge.innerHTML = `
-    <button id="globalLevelButton" class="global-level-button" type="button">
-      <span>LVL</span>
+  <button id="globalLevelButton" class="global-level-button" type="button">
+    <svg class="level-ring" viewBox="0 0 64 64">
+      <circle class="level-ring-bg" cx="32" cy="32" r="28"></circle>
+      <circle id="levelRingProgress" class="level-ring-progress" cx="32" cy="32" r="28"></circle>
+    </svg>
+
+    <span class="level-ring-text">
+      <small>LVL</small>
       <strong id="globalLevelNumber">1</strong>
-      <small id="globalLevelProgress">0/50</small>
-    </button>
+    </span>
+  </button>
 
-    <div id="bingoChallengePopup" class="bingo-challenge-popup hidden">
-      <div class="bingo-popup-header">
-        <h3>Monthly Bingo</h3>
-        <button id="closeBingoPopup" type="button">×</button>
-      </div>
-
-      <div id="bingoChallengeList" class="bingo-challenge-list">
-        Loading...
-      </div>
+  <div id="bingoChallengePopup" class="bingo-challenge-popup hidden">
+    <div class="bingo-popup-xp">
+      <span>Level Progress</span>
+      <strong id="globalLevelProgress">0/50</strong>
     </div>
-  `;
+
+    <div class="bingo-popup-header">
+      <h3>Monthly Bingo</h3>
+      <button id="closeBingoPopup" type="button">×</button>
+    </div>
+
+    <div id="bingoChallengeList" class="bingo-challenge-list">
+      Loading...
+    </div>
+  </div>
+`;
 
   headerInner.appendChild(badge);
   console.log("Level badge created");
@@ -174,13 +185,48 @@ async function loadLevelBadge() {
     bingoPoints +
     perfectTrioPoints;
 
-  const level = Math.floor(totalPoints / 50) + 1;
-  const progress = totalPoints % 50;
-
-  document.getElementById("globalLevelNumber").textContent = level;
-  document.getElementById("globalLevelProgress").textContent = `${progress}/50`;
+function xpForLevel(level) {
+  return Math.round(50 * Math.pow(level, 1.5));
 }
-const backButton = document.getElementById("backButton");
+
+function calculateLevel(totalPoints) {
+  let level = 1;
+  let pointsRemaining = totalPoints;
+
+  while (pointsRemaining >= xpForLevel(level)) {
+    pointsRemaining -= xpForLevel(level);
+    level++;
+  }
+
+  return {
+    level,
+    progress: pointsRemaining,
+    needed: xpForLevel(level)
+  };
+}
+
+const levelData = calculateLevel(totalPoints);
+
+document.getElementById("globalLevelNumber").textContent = levelData.level;
+document.getElementById("globalLevelProgress").textContent =
+  `${levelData.progress}/${levelData.needed}`;
+
+const ring = document.getElementById("levelRingProgress");
+const radius = 25;
+const circumference = 2 * Math.PI * radius;
+const percentage = levelData.progress / levelData.needed;
+
+ring.style.strokeDasharray = circumference;
+ring.style.strokeDashoffset = circumference - percentage * circumference;
+
+if (ring) {
+  ring.style.strokeDasharray = circumference;
+  ring.style.strokeDashoffset = circumference - percentage * circumference;
+}
+
+} // closes loadLevelBadge()
+
+const backButton = document.querySelector(".back-button");
 
 if (backButton) {
   backButton.addEventListener("click", () => {

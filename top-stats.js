@@ -470,23 +470,23 @@ function renderStats(stats) {
   renderOverviewCards(stats);
   renderFacts(stats);
 
-  renderTableRows("topArtistsBody", sortDesc(stats.artistRows, "total").slice(0, 10), (row, index) => `
-    <tr>
-      <td>${10 - index}</td>
-      <td>${escapeHtml(row.name)}</td>
-      <td>${escapeHtml(row.total)}</td>
-      <td>${escapeHtml(formatYearsWithCounts(row.yearCounts))}</td>
-    </tr>
-  `);
+renderTableRows("topArtistsBody", sortDesc(stats.artistRows, "total").slice(0, 10).reverse(), (row, index) => `
+  <tr>
+    <td>${10 - index}</td>
+    <td>${escapeHtml(row.name)}</td>
+    <td>${escapeHtml(row.total)}</td>
+    <td>${escapeHtml(formatYearsWithCounts(row.yearCounts))}</td>
+  </tr>
+`);
 
-  renderTableRows("topUmbrellasBody", sortDesc(stats.umbrellaRows, "total").slice(0, 10), (row, index) => `
-    <tr>
-      <td>${10 - index}</td>
-      <td>${escapeHtml(row.name)}</td>
-      <td>${escapeHtml(row.total)}</td>
-      <td>${escapeHtml(row.artists.join(", "))}</td>
-    </tr>
-  `);
+renderTableRows("topUmbrellasBody", sortDesc(stats.umbrellaRows, "total").slice(0, 10).reverse(), (row, index) => `
+  <tr>
+    <td>${10 - index}</td>
+    <td>${escapeHtml(row.name)}</td>
+    <td>${escapeHtml(row.total)}</td>
+    <td>${escapeHtml(row.artists.join(", "))}</td>
+  </tr>
+`);
 
   renderTableRows("topGenresBody", sortDesc(stats.genreRows, "total").slice(0, 10), (row, index) => `
     <tr>

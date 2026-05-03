@@ -979,7 +979,7 @@ addEoyForm?.addEventListener("submit", async (event) => {
 
   const rows = [...eoySongRows.querySelectorAll(".eoy-song-row")].map((row) => ({
     track_number: Number(row.querySelector(".song-track-number").value),
-    artist: row.querySelector(".song-artist").value.trim(),
+    artist: row.querySelector(".song-artist").value.trim().toUpperCase(),
     track_title: row.querySelector(".song-title").value.trim()
   }));
 
@@ -1009,13 +1009,14 @@ addEoyForm?.addEventListener("submit", async (event) => {
   }
 
   const { data: cdData, error: cdError } = await supabase
-    .from("end_of_year_cds")
-    .insert({
-      year,
-      user_id: user.id
-    })
-    .select("id")
-    .single();
+  .from("end_of_year_cds")
+  .insert({
+    year,
+    title: `End of Year CD ${year}`,
+    user_id: user.id
+  })
+  .select("id")
+  .single();
 
   if (cdError) {
     console.error(cdError);
@@ -1032,7 +1033,7 @@ addEoyForm?.addEventListener("submit", async (event) => {
   }));
 
   const { error: tracksError } = await supabase
-    .from("end_of_year_tracks")
+    .from("end_of_year_cd_tracks")
     .insert(trackRows);
 
   if (tracksError) {

@@ -962,3 +962,61 @@ body {
     transform: none;
   }
 }
+/* FINAL ADD END OF YEAR MODAL SCROLL FIX */
+
+#addEoyModal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  padding: 2rem 1rem !important;
+  background: rgba(32, 23, 17, 0.55);
+  -webkit-overflow-scrolling: touch;
+}
+
+#addEoyModal.hidden {
+  display: none !important;
+}
+
+.add-eoy-modal-card {
+  width: min(820px, 100%) !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: 0 auto 3rem !important;
+}
+
+.add-eoy-form {
+  overflow: visible !important;
+}
+
+#eoySongRows {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 700px) {
+  #addEoyModal {
+    padding: 0.75rem !important;
+  }
+
+  .add-eoy-modal-card {
+    width: 100% !important;
+    margin-bottom: 4rem !important;
+    padding: 1.25rem !important;
+  }
+
+  .eoy-song-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .add-eoy-actions {
+    position: sticky;
+    bottom: 0;
+    background: #f8f1e8;
+    padding: 1rem 0 0;
+  }
+}
